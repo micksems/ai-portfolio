@@ -1,7 +1,7 @@
 export const jobSearchData = {
   "updatedAt": "December 3, 2026",
   "metrics": {
-    "applications": 146,
+    "applications": 147,
     "interviews": 10,
     "offers": 0,
     "rejections": 54,
@@ -14,7 +14,7 @@ export const jobSearchData = {
     "applicationsScope": "Unique confirmed submissions since August24,2026; four earlier applications and one unverified Loop record excluded. Gartner is confirmed through employer correspondence; exact submission date unknown.",
     "rejectionsScope": "Lifetime verified rejection outcomes, including four before tracker start.",
     "auditedAt": "2026-11-23",
-    "lifetimeApplications": 150
+    "lifetimeApplications": 151
   },
   "jobs": [
     {
@@ -5785,6 +5785,22 @@ export const jobSearchData = {
       "url": "https://jcrew.wd1.myworkdayjobs.com/JCrewCareers/job/New-York-NY-USA-Headquarters/IT-Desktop-Support-Analyst_129721",
       "status": "Applied",
       "resumeUrl": "",
+      "firstSeenAt": "2026-12-03",
+      "appliedAt": "2026-12-03",
+      "submissionConfirmed": true,
+      "inApplicationCohort": true,
+      "finalOutcome": "Active",
+      "rejectionAt": "",
+      "offerAt": "",
+      "notes": ""
+    },
+    {
+      "canonicalKey": "app.joinhandshake.com:12090484",
+      "company": "Limetaya Technology LLC",
+      "position": "AI Support Specialist",
+      "url": "https://app.joinhandshake.com/jobs/12090484",
+      "status": "Applied",
+      "resumeUrl": "https://chatgpt.com/library?file_id=libfile_c6ece967e6f88191b3113cacd51f4fc4&account_id=personal",
       "firstSeenAt": "2026-12-03",
       "appliedAt": "2026-12-03",
       "submissionConfirmed": true,
