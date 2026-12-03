@@ -1,7 +1,7 @@
 export const jobSearchData = {
-  "updatedAt": "November 23, 2026",
+  "updatedAt": "December 3, 2026",
   "metrics": {
-    "applications": 145,
+    "applications": 146,
     "interviews": 10,
     "offers": 0,
     "rejections": 54,
@@ -14,7 +14,7 @@ export const jobSearchData = {
     "applicationsScope": "Unique confirmed submissions since August24,2026; four earlier applications and one unverified Loop record excluded. Gartner is confirmed through employer correspondence; exact submission date unknown.",
     "rejectionsScope": "Lifetime verified rejection outcomes, including four before tracker start.",
     "auditedAt": "2026-11-23",
-    "lifetimeApplications": 149
+    "lifetimeApplications": 150
   },
   "jobs": [
     {
@@ -5771,6 +5771,22 @@ export const jobSearchData = {
       "resumeUrl": "https://chatgpt.com/library?file_id=libfile_54f96d14151c819193a69620cbb99177&account_id=personal",
       "firstSeenAt": "2026-11-23",
       "appliedAt": "2026-11-23",
+      "submissionConfirmed": true,
+      "inApplicationCohort": true,
+      "finalOutcome": "Active",
+      "rejectionAt": "",
+      "offerAt": "",
+      "notes": ""
+    },
+    {
+      "canonicalKey": "jcrew.wd1.myworkdayjobs.com:129721",
+      "company": "J.Crew",
+      "position": "IT Desktop Support Analyst",
+      "url": "https://jcrew.wd1.myworkdayjobs.com/JCrewCareers/job/New-York-NY-USA-Headquarters/IT-Desktop-Support-Analyst_129721",
+      "status": "Applied",
+      "resumeUrl": "",
+      "firstSeenAt": "2026-12-03",
+      "appliedAt": "2026-12-03",
       "submissionConfirmed": true,
       "inApplicationCohort": true,
       "finalOutcome": "Active",
