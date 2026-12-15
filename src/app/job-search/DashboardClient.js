@@ -1,33 +1,27 @@
-import { activeShortlist, calculateMetrics } from "@/lib/job-search-model.mjs";
-
-export default function DashboardClient({ jobSearchData }) {
-  const activeJobs = activeShortlist(jobSearchData);
+export default function Dashboard({ summary, activeJobs }) {
   const pending = activeJobs.filter((job) => job.status === "Found").length;
   const ready = activeJobs.filter((job) => job.status === "Ready to Submit").length;
-  const lifetime = { ...jobSearchData.metrics, ...calculateMetrics(jobSearchData) };
 
   const metrics = [
     {
       label: "Applications",
-      value: lifetime.applications ?? "—",
-      description: lifetime.trackerStartedAt
-        ? `Confirmed since ${lifetime.trackerStartedAt}`
-        : "Lifetime submitted applications",
+      value: summary.applications,
+      description: `${summary.cohort} in the tracked cohort`,
     },
     {
       label: "Progress events",
-      value: (lifetime.interviews ?? 0) + (lifetime.aiAssessments ?? 0) + (lifetime.onlineAssessments ?? 0),
-      description: `${lifetime.interviews ?? 0} recorded interviews/calls · ${(lifetime.aiAssessments ?? 0) + (lifetime.onlineAssessments ?? 0)} assessments`,
+      value: summary.interviews + summary.assessments,
+      description: `${summary.interviews} live interviews/calls · ${summary.assessments} assessments or recorded screens`,
     },
     {
       label: "Offers",
-      value: lifetime.offers ?? "—",
-      description: "Offers received",
+      value: summary.offers,
+      description: `${summary.acceptedOffers} accepted`,
     },
     {
       label: "Rejections",
-      value: lifetime.rejections ?? "—",
-      description: "Lifetime application rejections",
+      value: summary.rejections,
+      description: "Confirmed applications that were rejected",
     },
   ];
 
@@ -41,7 +35,7 @@ export default function DashboardClient({ jobSearchData }) {
               Job search
             </h1>
             <p className="mt-3 break-words text-sm leading-6 text-slate-600">
-              {jobSearchData.updatedAt ? `Updated ${jobSearchData.updatedAt}` : "Update time unavailable"}
+              {`Updated ${summary.updatedAt}`}
             </p>
           </div>
           <a
@@ -78,13 +72,13 @@ export default function DashboardClient({ jobSearchData }) {
         </dl>
 
         <p className="mt-4 text-xs leading-5 text-slate-500">
-          Applications count unique confirmed submissions since August 24, 2026. Rejected and closed applications remain included; unverified submissions are excluded. Interviews and rejections show lifetime confirmed outcomes.
+          Applications are unique confirmed submissions in the tracker, including rejected and closed applications. Live interviews and recruiter calls are separate from assessments and recorded screens.
         </p>
 
         <section aria-labelledby="active-jobs-heading" className="mt-10">
-          <h2 id="active-jobs-heading" className="text-xl font-semibold">Your current shortlist</h2>
+          <h2 id="active-jobs-heading" className="text-xl font-semibold">Saved shortlist</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Ready to submit means the resume is prepared and the application path has been checked. These applications have not been confirmed submitted.
+            These are saved, unsubmitted opportunities. Posting availability and eligibility have not been rechecked in this update.
           </p>
           {activeJobs.length === 0 ? <p className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">All prepared applications have been submitted. Your next shortlist will appear after a new search.</p> : null}
           <ul className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
