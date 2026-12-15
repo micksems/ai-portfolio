@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./dashboard.module.css";
 
 const checkTime = new Intl.DateTimeFormat("en-US", {
@@ -23,7 +24,7 @@ export default function Dashboard({ summary, activeJobs }) {
             <p className={styles.subtitle}>Application totals updated {summary.updatedAt}</p>
           </div>
           <div className={styles.headerActions}>
-            <a href="/" className={styles.portfolioLink}><span aria-hidden="true">←</span> Portfolio</a>
+            <Link href="/" className={styles.portfolioLink}><span aria-hidden="true">←</span> Portfolio</Link>
             <a href="https://docs.google.com/spreadsheets/d/1Kvb_4CM_FcOEVubMq8LTNFve6LOqw4uxU_SMDMVN44o/edit" target="_blank" rel="noopener noreferrer" className={styles.button}>
               Open source sheet <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
             </a>
