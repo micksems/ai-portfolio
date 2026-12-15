@@ -33,7 +33,7 @@ export default function Dashboard({ summary, activeJobs }) {
               Job search
             </h1>
             <p className="mt-3 break-words text-sm leading-6 text-slate-600">
-              {`Updated ${summary.updatedAt}`}
+              {`Application totals updated ${summary.updatedAt}`}
             </p>
           </div>
           <a
@@ -55,7 +55,7 @@ export default function Dashboard({ summary, activeJobs }) {
             </dd>
             <div className="max-w-52 text-sm leading-6 text-blue-900">
               {activeJobs.length > 0
-                ? "Only recently verified employer application links."
+                ? "Refreshed automatically three times a day."
                 : "No verified openings on the shortlist."}
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Dashboard({ summary, activeJobs }) {
         <section aria-labelledby="active-jobs-heading" className="mt-10">
           <h2 id="active-jobs-heading" className="text-xl font-semibold">Verified shortlist</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Closed jobs are removed. Jobs also disappear if their application route hasn’t been reverified within 26 hours.
+            New openings are added after the employer’s application route is verified. Closed roles are removed, and links expire from this list if they aren’t rechecked within 26 hours.
           </p>
           {activeJobs.length === 0 ? <p className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">No saved roles passed the latest check.</p> : null}
           <ul className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
