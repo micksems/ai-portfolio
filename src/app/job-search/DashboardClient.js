@@ -1,6 +1,4 @@
-export default function Dashboard({ summary, activeJobs }) {
-  const pending = activeJobs.filter((job) => job.status === "Found").length;
-  const ready = activeJobs.filter((job) => job.status === "Ready to Submit").length;
+export default function Dashboard({ summary, activeJobs, shortlistCheckedAt }) {
 
   const metrics = [
     {
@@ -9,7 +7,7 @@ export default function Dashboard({ summary, activeJobs }) {
       description: `${summary.cohort} in the tracked cohort`,
     },
     {
-      label: "Progress events",
+      label: "Completed hiring steps",
       value: summary.interviews + summary.assessments,
       description: `${summary.interviews} live interviews/calls · ${summary.assessments} assessments or recorded screens`,
     },
@@ -57,8 +55,8 @@ export default function Dashboard({ summary, activeJobs }) {
             </dd>
             <div className="max-w-52 text-sm leading-6 text-blue-900">
               {activeJobs.length > 0
-                ? `${ready} ready to submit · ${pending} awaiting form review`
-                : "New opportunities will appear here after the next search."}
+                ? `Employer application routes checked ${shortlistCheckedAt}.`
+                : "No verified openings on the shortlist."}
             </div>
           </div>
 
@@ -76,11 +74,11 @@ export default function Dashboard({ summary, activeJobs }) {
         </p>
 
         <section aria-labelledby="active-jobs-heading" className="mt-10">
-          <h2 id="active-jobs-heading" className="text-xl font-semibold">Saved shortlist</h2>
+          <h2 id="active-jobs-heading" className="text-xl font-semibold">Verified shortlist</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            These are saved, unsubmitted opportunities. Posting availability and eligibility have not been rechecked in this update.
+            Only roles that passed the most recent availability and entry-level check are shown.
           </p>
-          {activeJobs.length === 0 ? <p className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">All prepared applications have been submitted. Your next shortlist will appear after a new search.</p> : null}
+          {activeJobs.length === 0 ? <p className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">No saved roles passed the latest check.</p> : null}
           <ul className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
             {activeJobs.map((job) => (
               <li key={job.canonicalKey} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -88,7 +86,7 @@ export default function Dashboard({ summary, activeJobs }) {
                   <p className="text-sm font-medium text-slate-500">{job.company}</p>
                   <h3 className="mt-1 font-semibold">{job.position}</h3>
                   <p className="mt-2 text-sm text-slate-600">
-                    {job.status === "Ready to Submit" ? "Ready to submit" : "Awaiting form review"}
+                    Employer application route verified
                   </p>
                 </div>
                 <a href={job.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center self-start rounded-full border border-blue-200 px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:self-auto">
