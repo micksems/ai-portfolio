@@ -1,4 +1,4 @@
-export default function Dashboard({ summary, activeJobs, shortlistCheckedAt }) {
+export default function Dashboard({ summary, activeJobs }) {
 
   const metrics = [
     {
@@ -42,7 +42,7 @@ export default function Dashboard({ summary, activeJobs, shortlistCheckedAt }) {
             rel="noopener noreferrer"
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-blue-600 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:self-auto"
           >
-            Open full tracker <span aria-hidden="true">↗</span>
+            Open source sheet <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </header>
@@ -55,7 +55,7 @@ export default function Dashboard({ summary, activeJobs, shortlistCheckedAt }) {
             </dd>
             <div className="max-w-52 text-sm leading-6 text-blue-900">
               {activeJobs.length > 0
-                ? `Employer application routes checked ${shortlistCheckedAt}.`
+                ? "Only recently verified employer application links."
                 : "No verified openings on the shortlist."}
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Dashboard({ summary, activeJobs, shortlistCheckedAt }) {
         <section aria-labelledby="active-jobs-heading" className="mt-10">
           <h2 id="active-jobs-heading" className="text-xl font-semibold">Verified shortlist</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Only roles that passed the most recent availability and entry-level check are shown.
+            Closed jobs are removed. Jobs also disappear if their application route hasn’t been reverified within 26 hours.
           </p>
           {activeJobs.length === 0 ? <p className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">No saved roles passed the latest check.</p> : null}
           <ul className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
@@ -86,7 +86,7 @@ export default function Dashboard({ summary, activeJobs, shortlistCheckedAt }) {
                   <p className="text-sm font-medium text-slate-500">{job.company}</p>
                   <h3 className="mt-1 font-semibold">{job.position}</h3>
                   <p className="mt-2 text-sm text-slate-600">
-                    Employer application route verified
+                    {`Application checked ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(job.verifiedAt))}`}
                   </p>
                 </div>
                 <a href={job.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center self-start rounded-full border border-blue-200 px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:self-auto">
