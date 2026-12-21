@@ -104,6 +104,9 @@ ${formatEducation(education)}
 RELEVANT COURSEWORK
 ${formatList(coursework)}
 
+WORKSHOPS
+${formatList(portfolioData.workshops)}
+
 EXPERIENCE
 ${formatExperience(experience)}
 

@@ -71,14 +71,21 @@ export const portfolioData = {
   ],
 
   coursework: [
-    "Python",
-    "Database Management & SQL",
-    "Machine Learning for Business",
-    "Data Visualization",
-    "Advanced Excel & Power BI",
-    "Natural Language Processing",
     "Business Technology & Analytics",
+    "Machine Learning for Business",
+    "Artificial Intelligence",
+    "Agentic AI with Copilot",
+    "Natural Language Processing and Applications",
+    "Data Management and SQL",
+    "Programming with Python",
+    "Data Visualization",
+    "Advanced Data Analytics with Excel & Power BI",
     "Accounting Information Systems",
+  ],
+
+  workshops: [
+    "Introduction to Tableau",
+    "Data Analytics in Excel",
   ],
 
   experience: [

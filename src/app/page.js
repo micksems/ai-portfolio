@@ -121,10 +121,11 @@ function StatCard({ item, index }) {
   );
 }
 
-function CourseworkTicker({ coursework }) {
+function CourseworkTicker({ coursework, workshops }) {
   const tickerRef = useRef(null);
   const playbackFrameRef = useRef(null);
-  const courseworkGroup = [...coursework, ...coursework, ...coursework];
+  const subjects = [...coursework, ...workshops.map((title) => `${title} (Workshop)`)];
+  const courseworkGroup = [...subjects, ...subjects];
 
   useEffect(() => {
     return () => {
@@ -161,11 +162,12 @@ function CourseworkTicker({ coursework }) {
   return (
     <section className="relative w-full overflow-x-hidden py-14 md:py-16">
       <p className="mx-auto max-w-6xl px-6 text-center text-sm font-semibold uppercase tracking-[0.34em] text-white/58 md:px-10 md:text-base" data-reveal>
-        Relevant Coursework
+        Coursework &amp; Workshops
       </p>
       <div
         className="coursework-ticker mt-7"
-        aria-label={`Relevant coursework: ${coursework.join(", ")}`}
+        role="group"
+        aria-label={`Coursework and workshops: ${subjects.join(", ")}`}
         onPointerEnter={() => easeTickerTo(0.28)}
         onPointerLeave={() => easeTickerTo(1)}
         data-reveal
@@ -472,7 +474,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CourseworkTicker coursework={coursework} />
+      <CourseworkTicker coursework={coursework} workshops={portfolioData.workshops} />
 
       <section id="projects" className={sectionClass}>
         <SectionHeader
