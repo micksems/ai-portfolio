@@ -433,8 +433,7 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="hero-copy">{personal.heroDescription}</p>
-            <div className="hero-actions mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <div className="hero-actions mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
               <a href="#projects" aria-label="View projects" className={actionButtonClass}>
                 View projects
               </a>
@@ -486,9 +485,19 @@ export default function HomePage() {
 
           <div data-reveal>
             <SectionHeader
-              eyebrow="About me"
+              eyebrow="About Me"
               title="Hi, I'm Misha Semenov"
-              description={about.bio.map((line) => <span key={line} className="mb-3 block">{line}</span>)}
+              description={
+                <>
+                  {about.bio.join(" ")} Thanks for stopping by, and feel free to{" "}
+                  <a
+                    href="#projects"
+                    className="text-white/90! underline! decoration-white/40! underline-offset-4 hover:text-white! hover:decoration-white!"
+                  >
+                    explore my projects
+                  </a>.
+                </>
+              }
             />
           </div>
         </div>

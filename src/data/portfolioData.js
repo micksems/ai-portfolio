@@ -13,8 +13,8 @@ export const portfolioData = {
     name: "Misha Semenov",
     image: "/images/profile.jpg",
     bio: [
-      "I’m a New York–based analyst and a four-time NCAA All-American. I captained the swim teams at Lewis and Fordham, where I earned my master’s in business analytics.",
-      "At DataAnnotation, I compare AI responses, flag errors and rewrite answers. At IMCRA, I connect donors and clinicians with medical education programs in Ukraine, Gaza and Israel.",
+      "I’m pursuing a master’s in business analytics at Fordham University.",
+      "I build AI tools that help teams manage data and automate routine tasks.",
     ],
   },
 
@@ -195,12 +195,12 @@ export const portfolioData = {
       codeLink: "https://github.com/micksems/ai-portfolio",
     },
     {
-      title: "UN Document Search",
-      subtitle: "Agentic AI",
+      title: "United Nations Agentic AI Intern",
+      subtitle: "Security Sector Reform",
       group: "AI & automation",
-      description: "I built a search assistant for the UN’s Security Sector Reform staff. It matches questions to SharePoint files by country, sector and year, then cites the source.",
+      description: "I built an internal virtual assistant for the UN’s Security Sector Reform team in Microsoft Copilot Studio. Its agents interpret staff questions, search SharePoint by country, sector and year, and cite the documents behind each answer.",
       tools: ["Copilot Studio", "SharePoint", "RAG"],
-      question: "How did Misha’s UN assistant find and cite documents?",
+      question: "How did Misha build the UN’s Security Sector Reform assistant?",
       image: null,
       link: null,
       codeLink: null,
@@ -332,10 +332,10 @@ export const portfolioData = {
     educationProgramsListed: 3,
     projectCount: 10,
     stats: [
-      { value: "200+", label: "LLM evaluations" },
-      { value: "39/52", label: "NCAA games predicted correctly" },
-      { value: "59", label: "Countries in my Tableau study" },
-      { value: "10,000+", label: "Student data entries managed" },
+      { value: "5+", label: "Years Experience" },
+      { value: "3+", label: "AI & Automation Projects" },
+      { value: "10", label: "Projects Shipped" },
+      { value: "3", label: "Languages Spoken" },
     ],
   },
 

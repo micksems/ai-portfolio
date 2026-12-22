@@ -291,15 +291,6 @@ a {
   color: var(--accent);
 }
 
-.hero-copy {
-  margin-top: 1.4rem;
-  max-width: 33rem;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: #c5c5ca;
-  text-wrap: pretty;
-}
-
 .hero-actions > a:first-child {
   background: #f5f5f7;
   color: #0b0b0c;
@@ -347,8 +338,20 @@ a {
 }
 
 .course-toggle {
+  position: relative;
   display: block;
-  margin: 1rem auto 0;
+  margin: 0.75rem auto 0;
+  min-height: 30px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* Retain a 44px touch target around the smaller pill. */
+.course-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
 }
 
 .course-toggle:hover,
@@ -418,7 +421,6 @@ a {
 }
 
 @media (max-width: 1023px) {
-  .hero-copy { margin-inline: auto; }
   #home { padding-block: 3rem; }
 }
 
@@ -426,7 +428,6 @@ a {
   .portfolio section[id] { scroll-margin-top: 5rem; }
   .portfolio nav a { font-size: 0.83rem; }
   #home h1 { font-size: clamp(1.8rem, 8.6vw, 3.75rem); }
-  .hero-copy { font-size: 1rem; }
   .hero-stats { padding: 0.8rem; }
   .hero-stats .grid > div { padding-inline: 0.4rem; }
   .hero-stats p:first-child { font-size: clamp(1.45rem, 7vw, 1.875rem); }
