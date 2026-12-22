@@ -419,7 +419,7 @@ a {
     will-change: auto;
   }
 
-  .about-copy > .is-visible > :is(p:first-child, h2) {
+  .about-copy > .is-visible > :where(p:first-child, h2) {
     animation: about-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
