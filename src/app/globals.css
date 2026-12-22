@@ -393,6 +393,43 @@ a {
   text-align: center;
 }
 
+@keyframes assistant-slide-in {
+  from { transform: translateX(var(--slide-from)); }
+  to { transform: none; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 50%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .assistant-panels {
+      --slide-distance: 1.25rem;
+      --slide-from: var(--slide-distance);
+    }
+
+    @media (min-width: 64rem) {
+      .assistant-panels {
+        /* Start near the viewport edges without creating horizontal scroll. */
+        --slide-distance: clamp(2rem, 50vw - 34.5rem, 12rem);
+      }
+    }
+
+    .assistant-panels > :first-child {
+      --slide-from: calc(-1 * var(--slide-distance));
+    }
+
+    .assistant-panels > div {
+      /* Each panel settles when its center reaches the viewport center. */
+      animation: assistant-slide-in auto ease-out both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 50%;
+    }
+
+    /* A long response must not restart the entrance as the grid grows. */
+    .assistant-panels:has(.assistant-answer:not(:empty)) > div {
+      animation: none;
+    }
+  }
+}
+
 .assistant-answer:not(:empty) {
   margin-top: 1.5rem;
   padding-top: 1.5rem;

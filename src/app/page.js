@@ -581,7 +581,7 @@ export default function HomePage() {
       <section id="ai" className={sectionClass}>
         <SectionHeader eyebrow="AI Assistant" title={ai.heading} description={ai.subtext} align="center" />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.12fr_0.88fr]">
+        <div className="assistant-panels mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.12fr_0.88fr]">
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
             <form onSubmit={handleAsk} className="flex flex-col gap-4">
               <label htmlFor="portfolio-question" className="text-sm text-white/56">
