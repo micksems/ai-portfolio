@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Misha Semenov Portfolio",
-  description: "Portfolio website with an AI assistant demo.",
+  title: "Misha Semenov | Business Analytics & AI",
+  description: "Explore Misha Semenov’s UN document search assistant, NCAA prediction model and analytics projects in Python, SQL and Tableau.",
 };
 
 export default function RootLayout({ children }) {

@@ -269,3 +269,176 @@ a {
     display: none;
   }
 }
+
+.portfolio {
+  --accent: #e5c669;
+}
+
+.portfolio section[id] {
+  scroll-margin-top: 4rem;
+}
+
+.portfolio :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portfolio button:enabled {
+  cursor: pointer;
+}
+
+.portfolio nav [aria-current] {
+  color: var(--accent);
+}
+
+.hero-copy {
+  margin-top: 1.4rem;
+  max-width: 33rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #c5c5ca;
+  text-wrap: pretty;
+}
+
+.hero-actions > a:first-child {
+  background: #f5f5f7;
+  color: #0b0b0c !important;
+}
+
+.hero-actions > a:first-child:hover {
+  background: var(--accent);
+}
+
+.project-grid [hidden] {
+  display: none;
+}
+
+.project-grid article:focus-within,
+.project-grid article:hover {
+  border-color: rgb(229 198 105 / 38%);
+}
+
+.project-grid article > div:first-child > p:first-child {
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+
+.project-grid h3 {
+  text-wrap: balance;
+}
+
+.project-filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1.75rem auto 0;
+}
+
+.course-toggle,
+.project-filters button {
+  min-height: 44px;
+  font-size: 0.875rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  color: #ccc;
+  transition: background 160ms, border-color 160ms;
+}
+
+.course-toggle {
+  display: block;
+  margin: 1rem auto 0;
+}
+
+.course-toggle:hover,
+.project-filters button:hover {
+  border-color: #ffffff70;
+}
+
+.project-filters [aria-pressed="true"] {
+  border-color: rgb(229 198 105 / 55%);
+  color: var(--accent);
+  background: rgb(229 198 105 / 9%);
+}
+
+.coursework-track {
+  animation-duration: 48s;
+}
+
+.coursework-ticker[data-expanded="true"] .coursework-track {
+  width: auto;
+  animation: none;
+}
+
+.coursework-ticker[data-expanded="true"] .coursework-group {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: auto;
+  max-width: min(100%, 66rem);
+  padding: 0 1.5rem;
+  gap: 0.75rem;
+}
+
+.coursework-ticker[data-expanded="true"] .coursework-group + .coursework-group {
+  display: none;
+}
+
+.coursework-ticker[data-expanded="true"] .coursework-pill {
+  white-space: normal;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.assistant-answer:not(:empty) {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ffffff24;
+  color: #ddd;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#contact a:is(:hover, :focus-visible) {
+  background: white;
+  color: black;
+}
+
+.resume-dialog {
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  border-radius: 1.5rem;
+  background: transparent;
+  color: white;
+}
+
+.resume-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+@media (max-width: 1023px) {
+  .hero-copy { margin-inline: auto; }
+  #home { padding-block: 3rem; }
+}
+
+@media (max-width: 767px) {
+  .portfolio section[id] { scroll-margin-top: 5rem; }
+  .portfolio nav a { font-size: 0.83rem; }
+  #home h1 { font-size: clamp(1.8rem, 8.6vw, 3.75rem); }
+  .hero-copy { font-size: 1rem; }
+  .hero-actions > :is(button, a) { font-size: 0.875rem; padding-inline: 1rem; }
+  .project-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .project-filters button { padding-inline: 0.35rem; }
+  .portfolio #ai button { font-size: 0.875rem; }
+  #ai form > div { gap: 0.4rem; }
+  #ai form button { padding-inline: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .solutions-text::after { animation: none; }
+  .coursework-track { animation: none; }
+  .coursework-ticker { overflow-x: auto; }
+  .coursework-group + .coursework-group { display: none; }
+  .portfolio [data-reveal] { transition-delay: 0s !important; }
+}

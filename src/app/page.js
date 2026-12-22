@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import emailjs from "@emailjs/browser";
 import Image from "next/image";
@@ -28,7 +28,7 @@ function SectionHeader({ eyebrow, title, description, align = "left" }) {
   return (
     <div className={`max-w-2xl ${alignment}`} data-reveal>
       {eyebrow ? (
-        <p className="text-[11px] uppercase tracking-[0.32em] text-white/42">{eyebrow}</p>
+        <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">{eyebrow}</p>
       ) : null}
       <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">{title}</h2>
       {description ? <p className="mt-4 text-sm leading-7 text-white/60 md:text-base">{description}</p> : null}
@@ -36,7 +36,7 @@ function SectionHeader({ eyebrow, title, description, align = "left" }) {
   );
 }
 
-function ProjectLinks({ project }) {
+function ProjectLinks({ project, onAsk }) {
   const projectUrl = project.link || "#";
   const codeUrl = project.codeLink || "#";
   const hasProjectUrl = projectUrl !== "#";
@@ -45,20 +45,29 @@ function ProjectLinks({ project }) {
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/68">
+      {project.question || project.action ? (
+        <a href="#ai" className={actionButtonClass}
+          aria-label={project.action || `Ask about ${project.title}`}
+          onClick={() => onAsk(project.question)}>
+          {project.action || "Ask about this project"}
+        </a>
+      ) : null}
       {hasProjectUrl && !duplicateLinks ? (
         <a
           href={projectUrl}
+          aria-label={`View project materials for ${project.title}`}
           target="_blank"
           rel="noreferrer"
           className={actionButtonClass}
         >
-          See Project
+          View project
         </a>
       ) : null}
 
       {hasCodeUrl ? (
         <a
           href={codeUrl}
+          aria-label={`View code for ${project.title}`}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-white"
@@ -66,22 +75,22 @@ function ProjectLinks({ project }) {
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
             <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.41-4.04-1.41-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.22 1.84 1.22 1.08 1.8 2.82 1.28 3.5.98.11-.76.42-1.28.77-1.58-2.67-.3-5.47-1.31-5.47-5.86 0-1.3.47-2.36 1.23-3.19-.12-.3-.53-1.52.12-3.17 0 0 1.01-.32 3.3 1.22a11.6 11.6 0 0 1 6 0c2.28-1.54 3.29-1.22 3.29-1.22.66 1.65.25 2.87.12 3.17.77.83 1.23 1.89 1.23 3.19 0 4.56-2.8 5.55-5.48 5.85.43.37.81 1.1.81 2.23v3.31c0 .32.21.69.83.58A12 12 0 0 0 12 .5Z" />
           </svg>
-          <span>View Code</span>
+          <span>View code</span>
         </a>
       ) : null}
     </div>
   );
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, hidden, onAsk }) {
   return (
     <article
+      hidden={hidden}
       data-reveal
-      style={{ transitionDelay: `${index * 60}ms` }}
       className={cardClass}
     >
       <div>
-        <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">{project.subtitle}</p>
+        <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">{project.subtitle}</p>
         <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">{project.title}</h3>
         <p className="mt-5 text-sm leading-6 text-white/72 md:text-base md:leading-7">{project.description}</p>
         {project.outcome ? (
@@ -101,7 +110,7 @@ function ProjectCard({ project, index }) {
           ))}
         </div>
 
-        <ProjectLinks project={project} />
+        <ProjectLinks project={project} onAsk={onAsk} />
       </div>
     </article>
   );
@@ -122,10 +131,11 @@ function StatCard({ item, index }) {
 }
 
 function CourseworkTicker({ coursework, workshops }) {
+  const [expanded, setExpanded] = useState(false);
   const tickerRef = useRef(null);
   const playbackFrameRef = useRef(null);
   const subjects = [...coursework, ...workshops.map((title) => `${title} (Workshop)`)];
-  const courseworkGroup = [...subjects, ...subjects];
+  const courseworkGroup = subjects;
 
   useEffect(() => {
     return () => {
@@ -166,15 +176,17 @@ function CourseworkTicker({ coursework, workshops }) {
       </p>
       <div
         className="coursework-ticker mt-7"
+        id="course-list"
+        data-expanded={expanded}
         role="group"
-        aria-label={`Coursework and workshops: ${subjects.join(", ")}`}
+        aria-label="Fordham courses and workshops"
         onPointerEnter={() => easeTickerTo(0.28)}
         onPointerLeave={() => easeTickerTo(1)}
         data-reveal
       >
-        <div className="coursework-track" aria-hidden="true" ref={tickerRef}>
+        <div className="coursework-track" ref={tickerRef}>
           {[0, 1].map((group) => (
-            <div className="coursework-group" key={group}>
+            <div className="coursework-group" key={group} aria-hidden={group === 1}>
               {courseworkGroup.map((course, index) => (
                 <span className="coursework-pill" key={`${group}-${course}-${index}`}>
                   {course}
@@ -184,19 +196,26 @@ function CourseworkTicker({ coursework, workshops }) {
           ))}
         </div>
       </div>
+      <button type="button" className="course-toggle" aria-controls="course-list"
+        aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? "Show ticker" : "View all courses"}
+      </button>
     </section>
   );
 }
 
+const categories = ["All", "AI & automation", "Analytics", "Apps & design"];
+
 export default function HomePage() {
-  const answerRef = useRef(null);
+  const [category, setCategory] = useState("All");
+  const questionRef = useRef(null);
+  const resumeDialog = useRef(null);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [loading, setLoading] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("home");
   const [profileImageError, setProfileImageError] = useState(false);
   const [heroCycleCount, setHeroCycleCount] = useState(0);
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeError, setResumeError] = useState("");
   const [resumeConfirmation, setResumeConfirmation] = useState("");
@@ -238,17 +257,18 @@ export default function HomePage() {
 
     const updateActiveSection = () => {
       const viewportTarget = window.innerHeight * 0.32;
-      let currentSection = sections[0].id;
+      let currentSection = "home";
 
       sections.forEach((section) => {
         const rect = section.getBoundingClientRect();
 
-        if (rect.top <= viewportTarget && rect.bottom >= viewportTarget) {
+        if (rect.top <= viewportTarget) {
           currentSection = section.id;
         }
       });
 
-      setActiveSection(currentSection);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(atBottom ? "contact" : currentSection);
     };
 
     updateActiveSection();
@@ -262,6 +282,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const mobileQuery = window.matchMedia("(max-width: 640px)");
     let intervalId;
 
@@ -283,19 +304,19 @@ export default function HomePage() {
     };
   }, []);
 
-  useEffect(() => {
-    const answerElement = answerRef.current;
-
-    if (!answerElement) return;
-
-    answerElement.style.height = "0px";
-    answerElement.style.height = `${answerElement.scrollHeight}px`;
-  }, [answer]);
+  function chooseQuestion(prompt) {
+    if (prompt && !loading) {
+      setQuestion(prompt);
+      setAnswer("");
+    }
+    questionRef.current?.focus({ preventScroll: true });
+    document.getElementById("ai")?.scrollIntoView();
+  }
 
   async function handleAsk(event) {
     event.preventDefault();
 
-    if (!question.trim()) return;
+    if (loading || !question.trim()) return;
 
     setLoading(true);
     setAnswer("");
@@ -311,31 +332,29 @@ export default function HomePage() {
 
       const data = await response.json();
 
-      if (!response.ok) {
-        setAnswer(data.error || "Something went wrong.");
-      } else {
-        setAnswer(data.answer || "No response generated.");
-      }
+      if (!response.ok || !data.answer) throw new Error();
+      setAnswer(data.answer);
     } catch {
-      setAnswer("Failed to connect to the server.");
+      setAnswer("The assistant is unavailable right now. Please try again or use the contact links below.");
     } finally {
       setLoading(false);
     }
   }
 
   function openResumeModal() {
-    setResumeModalOpen(true);
+    resumeDialog.current?.showModal();
     setResumeError("");
     setResumeConfirmation("");
   }
 
   function closeResumeModal() {
-    setResumeModalOpen(false);
+    resumeDialog.current?.close();
     setResumeError("");
-    setResumeSending(false);
   }
 
-  async function handleResumeRequest() {
+  async function handleResumeRequest(event) {
+    event.preventDefault();
+    if (resumeSending) return;
     const email = resumeEmail.trim();
 
     if (!email || !email.includes("@")) {
@@ -354,23 +373,23 @@ export default function HomePage() {
         "uBpLKSHkhcuEeOxsx"
       );
 
-      setResumeModalOpen(false);
+      resumeDialog.current?.close();
       setResumeEmail("");
       setResumeError("");
-      setResumeConfirmation("Request sent! Misha will be in touch.");
+      setResumeConfirmation("Thanks. I’ll send my resume to your inbox.");
     } catch {
-      setResumeError("Something went wrong. Please email micksems01@gmail.com directly.");
+      setResumeError(`The request didn’t go through. Please email ${contact.publicEmail}.`);
     } finally {
       setResumeSending(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white">
+    <main className="portfolio min-h-screen bg-[#050505] text-white">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.1),_transparent_30%),radial-gradient(circle_at_80%_20%,_rgba(212,175,55,0.14),_transparent_24%),linear-gradient(180deg,_rgba(255,255,255,0.03),_transparent_26%,_transparent_78%,_rgba(255,255,255,0.02))]" />
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4 md:px-10">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between px-4 py-2 md:flex-row md:px-10 md:py-4">
           <a
             href="#home"
             className="text-sm font-medium tracking-[0.2em] text-white/90 transition-colors duration-200 hover:text-white"
@@ -378,12 +397,13 @@ export default function HomePage() {
             {personal.name}
           </a>
 
-          <nav className="hidden items-center gap-6 text-sm text-white/60 md:flex">
+          <nav aria-label="Portfolio" className="flex items-center gap-1 text-sm text-white/60 md:gap-6">
             {navItems.map((item) => (
               <a
                 key={item.id}
+                aria-current={activeSection === item.id ? "location" : undefined}
                 href={`#${item.id}`}
-                className={`rounded-full px-3 py-1.5 transition-all duration-200 ${
+                className={`rounded-full px-2 py-2.5 md:px-3 md:py-1.5 transition-all duration-200 ${
                   activeSection === item.id
                     ? "bg-white/10 text-white"
                     : "text-white/60 hover:bg-white/8 hover:text-white"
@@ -399,11 +419,11 @@ export default function HomePage() {
       <section id="home" className={sectionClass}>
         <div className="grid items-end gap-10 lg:grid-cols-[1.28fr_0.72fr]">
           <div className="max-w-3xl text-center lg:text-left" data-reveal>
-            <p className="text-[11px] uppercase tracking-[0.32em] text-white/42">{personal.location}</p>
+            <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">{personal.location}</p>
             <h1 className="mt-6 text-5xl font-semibold leading-[1.01] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[5.15rem]">
               <span className="block">{personal.heroTitle[0]}</span>
               <span className="block">{personal.heroTitle[1]}</span>
-              <span className="hero-word-wrap mt-1 block">
+              <span className="hero-word-wrap mt-1 block" aria-hidden="true">
                 <span className="hero-word hero-word-primary">
                   <span className="numbers-text">Numbers</span>
                 </span>
@@ -413,27 +433,21 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <p className="hero-copy">{personal.heroDescription}</p>
+            <div className="hero-actions mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <a href="#projects" aria-label="View projects" className={actionButtonClass}>
-                View Projects
+                View projects
               </a>
               <a href="#ai" aria-label="Ask the assistant" className={actionButtonClass}>
-                Ask Assistant
+                Ask AI
               </a>
-              <a
-                href="#resume-request"
-                onClick={(event) => {
-                  event.preventDefault();
-                  openResumeModal();
-                }}
-                className={actionButtonClass}
-              >
-                Request Resume
-              </a>
+              <button type="button" aria-haspopup="dialog" onClick={openResumeModal} className={actionButtonClass}>
+                Request resume
+              </button>
             </div>
 
             {resumeConfirmation ? (
-              <p className="mt-4 text-sm text-white/68">{resumeConfirmation}</p>
+              <p role="status" className="mt-4 text-sm text-white/68">{resumeConfirmation}</p>
             ) : null}
           </div>
 
@@ -472,19 +486,9 @@ export default function HomePage() {
 
           <div data-reveal>
             <SectionHeader
-              eyebrow="About Me"
+              eyebrow="About me"
               title="Hi, I'm Misha Semenov"
-              description={
-                <>
-                  {about.bio.join(" ")} Thanks for stopping by, and feel free to{" "}
-                  <a
-                    href="#projects"
-                    className="text-white/90! underline! decoration-white/40! underline-offset-4 hover:text-white! hover:decoration-white!"
-                  >
-                    explore my projects
-                  </a>.
-                </>
-              }
+              description={about.bio.map((line) => <span key={line} className="mb-3 block">{line}</span>)}
             />
           </div>
         </div>
@@ -496,22 +500,30 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Projects"
           title="Selected work"
-          description="A concise look at projects across analytics, AI, automation, and product thinking."
           align="center"
         />
 
-        <div className="mt-10 grid gap-6 md:mt-12 lg:auto-rows-fr lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+        <div className="project-filters" role="group" aria-label="Filter projects">
+          {categories.map((label) => (
+            <button key={label} type="button" aria-pressed={category === label}
+              onClick={() => setCategory(label)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="project-grid mt-8 grid gap-6 lg:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard key={project.title} project={project} onAsk={chooseQuestion}
+              hidden={category !== "All" && category !== project.group} />
           ))}
 
           <article
             data-reveal
-            style={{ transitionDelay: `${projects.length * 60}ms` }}
+            hidden={category !== "All" && category !== "Apps & design"}
             className={cardClass}
           >
             <div>
-              <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">Design</p>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Design</p>
               <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">{ux.heading}</h3>
               <p className="mt-5 text-sm leading-6 text-white/72 md:text-base md:leading-7">{ux.body}</p>
             </div>
@@ -525,12 +537,12 @@ export default function HomePage() {
 
           <article
             data-reveal
-            style={{ transitionDelay: `${(projects.length + 1) * 60}ms` }}
+            hidden={category !== "All" && category !== "Apps & design"}
             className={cardClass}
           >
             <div>
-              <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">Product Design</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">Apps I’ve Designed</h3>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Product Design</p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">Apps for New Yorkers</h3>
               <ul className="mt-5 divide-y divide-white/10">
                 {apps.map((app) => (
                   <li key={app.name} className="py-4 first:pt-0 last:pb-0">
@@ -564,11 +576,13 @@ export default function HomePage() {
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
             <form onSubmit={handleAsk} className="flex flex-col gap-4">
               <label htmlFor="portfolio-question" className="text-sm text-white/56">
-                Ask about my work, experience, or the value I could bring to a team.
+                Your question
               </label>
 
               <textarea
                 id="portfolio-question"
+                ref={questionRef}
+                readOnly={loading}
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
                 placeholder={ai.sampleQuestions[0]}
@@ -578,7 +592,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || !question.trim()}
                   className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-200 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? "Thinking..." : "Ask AI"}
@@ -587,9 +601,11 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => {
+                    questionRef.current?.focus();
                     setQuestion("");
                     setAnswer("");
                   }}
+                  disabled={loading}
                   className={actionButtonClass}
                 >
                   Clear
@@ -597,22 +613,13 @@ export default function HomePage() {
               </div>
             </form>
 
-            <div className="mt-8 rounded-3xl border border-white/10 bg-black/35 p-5 md:p-6">
-              <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">Response</p>
-              <textarea
-                ref={answerRef}
-                value={answer || "Your answer will appear here..."}
-                readOnly
-                aria-label="AI response"
-                className={`mt-4 min-h-[160px] w-full resize-y overflow-y-auto rounded-2xl border border-white/8 bg-black/20 px-4 py-3 text-sm leading-7 outline-none md:text-base ${
-                  answer ? "text-white/78" : "italic text-white/46"
-                }`}
-              />
+            <div role="status" className="assistant-answer">
+              {loading ? "Looking through my project notes…" : answer}
             </div>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">Suggested prompts</p>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Choose a question to edit</p>
             <div className="mt-5 flex flex-wrap gap-3">
               {ai.sampleQuestions.map((item, index) => (
                 <button
@@ -620,7 +627,8 @@ export default function HomePage() {
                   type="button"
                   data-reveal
                   style={{ transitionDelay: `${index * 60}ms` }}
-                  onClick={() => setQuestion(item)}
+                  disabled={loading}
+                  onClick={() => chooseQuestion(item)}
                   className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.05] px-4 py-2.5 text-left text-sm leading-6 text-white/72 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/22 hover:bg-white/[0.1] hover:text-white"
                 >
                   {item}
@@ -633,8 +641,8 @@ export default function HomePage() {
 
       <section id="contact" className={sectionClass}>
         <div data-reveal className="text-center">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-white/42">Contact</p>
-          <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">Let&apos;s Work Together</h2>
+          <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">Contact</p>
+          <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">Let’s talk</h2>
         </div>
 
         <div className="mx-auto mt-8 flex w-full max-w-3xl flex-col gap-4 md:flex-row">
@@ -642,12 +650,6 @@ export default function HomePage() {
             href={`mailto:${contact.publicEmail}`}
             data-reveal
             className="inline-flex min-h-[56px] flex-1 items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-4 text-center text-base font-medium text-white transition-all duration-200 hover:border-white hover:bg-white"
-            onMouseEnter={(event) => {
-              event.currentTarget.style.color = "#000000";
-            }}
-            onMouseLeave={(event) => {
-              event.currentTarget.style.color = "#ffffff";
-            }}
           >
             Email
           </a>
@@ -659,12 +661,6 @@ export default function HomePage() {
             data-reveal
             style={{ transitionDelay: "60ms" }}
             className="inline-flex min-h-[56px] flex-1 items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-4 text-center text-base font-medium text-white transition-all duration-200 hover:border-white hover:bg-white"
-            onMouseEnter={(event) => {
-              event.currentTarget.style.color = "#000000";
-            }}
-            onMouseLeave={(event) => {
-              event.currentTarget.style.color = "#ffffff";
-            }}
           >
             LinkedIn
           </a>
@@ -675,14 +671,13 @@ export default function HomePage() {
         &copy; 2026 Misha Semenov
       </footer>
 
-      {resumeModalOpen ? (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-6">
-          <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0b0b0c] p-6 shadow-2xl">
+      <dialog ref={resumeDialog} aria-labelledby="resume-title" className="resume-dialog">
+          <form onSubmit={handleResumeRequest} className="rounded-3xl border border-white/10 bg-[#0b0b0c] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-xl font-semibold text-white">Request Misha&apos;s Resume</h3>
+                <h3 id="resume-title" className="text-xl font-semibold text-white">Request my resume</h3>
                 <p className="mt-2 text-sm leading-6 text-white/60">
-                  Drop your email and Misha will send it over.
+                  Where should I send it?
                 </p>
               </div>
 
@@ -699,6 +694,9 @@ export default function HomePage() {
             <div className="mt-6">
               <input
                 type="email"
+                required
+                autoComplete="email"
+                aria-label="Email address"
                 value={resumeEmail}
                 onChange={(event) => {
                   setResumeEmail(event.target.value);
@@ -712,8 +710,7 @@ export default function HomePage() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
-                type="button"
-                onClick={handleResumeRequest}
+                type="submit"
                 disabled={resumeSending}
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-200 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-70"
               >
@@ -727,9 +724,8 @@ export default function HomePage() {
                 Cancel
               </button>
             </div>
-          </div>
-        </div>
-      ) : null}
+          </form>
+      </dialog>
     </main>
   );
 }
