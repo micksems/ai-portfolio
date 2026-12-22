@@ -15,7 +15,6 @@ export const portfolioData = {
     bio: [
       "M.S. in Business Analytics at Fordham University, experienced in AI automation and Data Management.",
       "Before grad school, I got my Bachelor's in Business Administration where I became interested in problem solving via numeric or textual data.",
-      "I'm currently seeking full-time roles in New York in analytics, AI, or data strategy — where I can ship things that matter.",
     ],
   },
 

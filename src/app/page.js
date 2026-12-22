@@ -470,6 +470,12 @@ export default function HomePage() {
 
           <div data-reveal>
             <SectionHeader eyebrow="About Me" title="Hi, I'm Misha Semenov" description={about.bio.join(" ")} />
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/60 md:text-base">
+              Thanks for stopping by, and feel free to{" "}
+              <a href="#projects" className="text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white">
+                explore my projects
+              </a>.
+            </p>
           </div>
         </div>
       </section>
