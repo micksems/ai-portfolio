@@ -13,10 +13,9 @@ function formatList(items = []) {
 function formatEducation(items = []) {
   return safeArray(items)
     .map((item) => {
-      const range = `${item.start}-${item.end}`;
       const detailsList = safeArray(item.details);
       const details = detailsList.length ? ` (${detailsList.join(" ")})` : "";
-      return `- ${item.school}, ${item.degree}, ${range}, ${item.location}${details}`;
+      return `- ${item.school}, ${item.degree}, ${item.location}${details}`;
     })
     .join("\n");
 }
@@ -69,7 +68,7 @@ function formatProjects(items = []) {
 }
 
 function buildPortfolioContext() {
-  const { personal, contact, summary, education, coursework, experience, projects, skills, tools, certifications, languages, honors, athletics, metrics } =
+  const { personal, contact, summary, education, coursework, experience, projects, skills, tools, languages, honors, athletics, metrics } =
     portfolioData;
 
   const contactLines = [
@@ -121,14 +120,6 @@ ${formatList(skills)}
 
 TOOLS
 ${formatList(tools)}
-
-CERTIFICATIONS
-${certifications
-  .map(
-    (item) =>
-      `- ${item.name}: issuer ${item.issuer}, year ${item.year}. ${item.note}`
-  )
-  .join("\n")}
 
 LANGUAGES
 ${formatList(languages)}
@@ -190,9 +181,10 @@ Reasoning rules for date questions:
 - Coaching background should only use coachingYears, and if it is a placeholder, say the exact number is not specified.
 - Use explicit dates from experience entries when the user asks about a specific role or timeline.
 
-Examples of grounded synthesis that are allowed:
-- "Misha could contribute quickly because he has already worked across AI automation, reporting, and analytics projects."
-- "His communication appears strong because several roles involved stakeholder reporting, program coordination, and translating analysis for non-technical users."
+Answer style:
+- Start with the concrete answer. Use project names, tools and outcomes where relevant.
+- Attribute team results to the team. Distinguish projections from measured results.
+- Write in plain text. Avoid generic introductions, sales pitches and unsupported comparisons.
 
 Examples that are not allowed:
 - claiming a certification not listed
@@ -220,7 +212,7 @@ export async function POST(request) {
 
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json(
-        { error: "Missing GEMINI_API_KEY in .env.local." },
+        { error: "The assistant is temporarily unavailable." },
         { status: 500 }
       );
     }
@@ -253,10 +245,8 @@ export async function POST(request) {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Gemini API error:", data);
-
       return NextResponse.json(
-        { error: data?.error?.message || "Gemini request failed." },
+        { error: "The assistant is temporarily unavailable." },
         { status: response.status }
       );
     }
@@ -268,11 +258,10 @@ export async function POST(request) {
       .trim() || "No response generated.";
 
     return NextResponse.json({ answer });
-  } catch (error) {
-    console.error("Server error:", error);
+  } catch {
 
     return NextResponse.json(
-      { error: error.message || "Server error." },
+      { error: "The assistant is temporarily unavailable." },
       { status: 500 }
     );
   }
