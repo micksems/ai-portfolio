@@ -340,7 +340,7 @@ export const portfolioData = {
   apps: [
     {
       name: "Appetito",
-      description: "Swipe through NYC dishes with friends and find a restaurant where everyone likes something.",
+      description: "Find a dinner spot everyone loves in just a few swipes.",
       link: "https://appetito-nyc.vercel.app/",
     },
     {
