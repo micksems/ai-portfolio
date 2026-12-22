@@ -451,31 +451,41 @@ export default function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.62fr_1.38fr]">
           <div className="flex justify-center lg:justify-start" data-reveal>
             {!profileImageError ? (
-              <div className="relative h-52 w-52 overflow-hidden rounded-full border border-white/10 bg-white/[0.04] shadow-[0_0_0_1px_rgba(255,255,255,0.04)] md:h-60 md:w-60">
+              <div className="relative size-56 overflow-hidden rounded-full border border-white/10 bg-white/[0.04] shadow-[0_0_0_1px_rgba(255,255,255,0.04)] md:size-68">
+                {/* Covering the circle with a 3:2 photo requires 1.5 times its width. */}
                 <Image
                   src={about.image}
                   alt={about.name}
                   fill
-                  sizes="(max-width: 768px) 208px, 240px"
-                  className="object-cover object-[58%_center]"
+                  sizes="(min-width: 48rem) 25.5rem, 21rem"
+                  quality={90}
+                  className="object-cover object-[72%_center]"
                   onError={() => setProfileImageError(true)}
                 />
               </div>
             ) : (
-              <div className="flex h-52 w-52 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-4xl font-semibold text-white/80 md:h-60 md:w-60">
+              <div className="flex size-56 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-4xl font-semibold text-white/80 md:size-68">
                 MS
               </div>
             )}
           </div>
 
           <div data-reveal>
-            <SectionHeader eyebrow="About Me" title="Hi, I'm Misha Semenov" description={about.bio.join(" ")} />
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/60 md:text-base">
-              Thanks for stopping by, and feel free to{" "}
-              <a href="#projects" className="text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white">
-                explore my projects
-              </a>.
-            </p>
+            <SectionHeader
+              eyebrow="About Me"
+              title="Hi, I'm Misha Semenov"
+              description={
+                <>
+                  {about.bio.join(" ")} Thanks for stopping by, and feel free to{" "}
+                  <a
+                    href="#projects"
+                    className="text-white/90! underline! decoration-white/40! underline-offset-4 hover:text-white! hover:decoration-white!"
+                  >
+                    explore my projects
+                  </a>.
+                </>
+              }
+            />
           </div>
         </div>
       </section>

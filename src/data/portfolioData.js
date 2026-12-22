@@ -13,8 +13,8 @@ export const portfolioData = {
     name: "Misha Semenov",
     image: "/images/profile.jpg",
     bio: [
-      "M.S. in Business Analytics at Fordham University, experienced in AI automation and Data Management.",
-      "Before grad school, I got my Bachelor's in Business Administration where I became interested in problem solving via numeric or textual data.",
+      "I’m pursuing a master’s in business analytics at Fordham University.",
+      "I build AI tools that help teams manage data and automate routine tasks.",
     ],
   },
 
