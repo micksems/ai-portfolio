@@ -10,7 +10,7 @@ const sectionClass = "relative mx-auto w-full max-w-6xl px-6 py-16 md:px-10 md:p
 const cardClass =
   "group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.055]";
 const actionButtonClass =
-  "inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-white/[0.03] px-6 text-sm font-medium !text-white visited:!text-white hover:!text-white transition-all duration-200 hover:border-white/32 hover:bg-white/[0.07]";
+  "inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-white/[0.03] px-6 text-sm font-medium transition-all duration-200 hover:border-white/32 hover:bg-white/[0.07]";
 const navItems = [
   { label: "About", id: "about" },
   { label: "Projects", id: "projects" },
@@ -31,7 +31,7 @@ function SectionHeader({ eyebrow, title, description, align = "left" }) {
         <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">{eyebrow}</p>
       ) : null}
       <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">{title}</h2>
-      {description ? <p className="mt-4 text-sm leading-7 text-white/60 md:text-base">{description}</p> : null}
+      {description ? <p className="mt-4 text-sm leading-7 text-white/75 md:text-base">{description}</p> : null}
     </div>
   );
 }
@@ -417,10 +417,10 @@ export default function HomePage() {
       </header>
 
       <section id="home" className={sectionClass}>
-        <div className="grid items-end gap-10 lg:grid-cols-[1.28fr_0.72fr]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.28fr_0.72fr]">
           <div className="max-w-3xl text-center lg:text-left" data-reveal>
             <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">{personal.location}</p>
-            <h1 className="mt-6 text-5xl font-semibold leading-[1.01] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[5.15rem]">
+            <h1 className="mt-6 text-5xl font-semibold leading-[1.01] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[clamp(3.5rem,5.8vw,4.375rem)]">
               <span className="block">{personal.heroTitle[0]}</span>
               <span className="block">{personal.heroTitle[1]}</span>
               <span className="hero-word-wrap mt-1 block" aria-hidden="true">
@@ -451,7 +451,7 @@ export default function HomePage() {
             ) : null}
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-7 lg:-translate-y-2" data-reveal>
+          <div className="hero-stats rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-7" data-reveal>
             <div className="grid grid-cols-2 auto-rows-fr gap-3">
               {metrics.stats.map((item, index) => (
                 <StatCard key={item.label} item={item} index={index} />
@@ -511,7 +511,7 @@ export default function HomePage() {
             </button>
           ))}
         </div>
-        <div className="project-grid mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="project-grid mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} onAsk={chooseQuestion}
               hidden={category !== "All" && category !== project.group} />
@@ -572,7 +572,7 @@ export default function HomePage() {
       <section id="ai" className={sectionClass}>
         <SectionHeader eyebrow="AI Assistant" title={ai.heading} description={ai.subtext} align="center" />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.12fr_0.88fr]">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.12fr_0.88fr]">
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
             <form onSubmit={handleAsk} className="flex flex-col gap-4">
               <label htmlFor="portfolio-question" className="text-sm text-white/56">
