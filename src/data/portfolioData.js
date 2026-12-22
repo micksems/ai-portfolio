@@ -313,11 +313,11 @@ export const portfolioData = {
     coachingYears: "Placeholder - add exact number if needed",
     languagesSpoken: 3,
     educationProgramsListed: 3,
-    projectCount: 7,
+    projectCount: 10,
     stats: [
       { value: "5+", label: "Years Experience" },
       { value: "3+", label: "AI & Automation Projects" },
-      { value: "8", label: "Projects Shipped" },
+      { value: "10", label: "Projects Shipped" },
       { value: "3", label: "Languages Spoken" },
     ],
   },
@@ -337,8 +337,21 @@ export const portfolioData = {
       "Clear, concise, natural, and grounded only in the provided portfolio information.",
   },
 
+  apps: [
+    {
+      name: "Appetito",
+      description: "Swipe through NYC dishes with friends and find a restaurant where everyone likes something.",
+      link: "https://appetito-nyc.vercel.app/",
+    },
+    {
+      name: "LaundroMap",
+      description: "Check hours, self-service options and local deals at Manhattan laundromats before hauling your laundry over.",
+      link: "https://laundromap.vercel.app/",
+    },
+  ],
+
   ux: {
-    heading: "UX Prototype Work",
+    heading: "UX Work",
     intro: "",
     body:
       "I started using no code solutions way before it was cool. It's the link to my older portfolio where I showed off my web design skills. Majority of projects were built as demos for small businesses. No cost at all, just the love of the game.",

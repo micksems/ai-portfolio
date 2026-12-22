@@ -113,6 +113,9 @@ ${formatExperience(experience)}
 PROJECTS
 ${formatProjects(projects)}
 
+APPS DESIGNED AND BUILT BY MISHA
+${portfolioData.apps.map((app) => `- ${app.name} — ${app.description} ${app.link}`).join("\n")}
+
 SKILLS
 ${formatList(skills)}
 

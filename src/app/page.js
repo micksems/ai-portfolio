@@ -202,7 +202,7 @@ export default function HomePage() {
   const [resumeConfirmation, setResumeConfirmation] = useState("");
   const [resumeSending, setResumeSending] = useState(false);
 
-  const { personal, about, contact, coursework, projects, metrics, ai, ux } = portfolioData;
+  const { personal, about, contact, coursework, projects, metrics, ai, ux, apps } = portfolioData;
 
   useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
@@ -484,7 +484,7 @@ export default function HomePage() {
           align="center"
         />
 
-        <div className="mt-10 grid auto-rows-fr gap-6 md:mt-12 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:mt-12 lg:auto-rows-fr lg:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
@@ -504,6 +504,38 @@ export default function HomePage() {
               <a href={ux.link || "#"} target="_blank" rel="noreferrer" className={actionButtonClass}>
                 {ux.linkLabel}
               </a>
+            </div>
+          </article>
+
+          <article
+            data-reveal
+            style={{ transitionDelay: `${(projects.length + 1) * 60}ms` }}
+            className={cardClass}
+          >
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">Product Design</p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">Apps I’ve Designed</h3>
+              <ul className="mt-5 divide-y divide-white/10">
+                {apps.map((app) => (
+                  <li key={app.name} className="py-4 first:pt-0 last:pb-0">
+                    <a
+                      href={app.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/app block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      <span className="flex items-center justify-between gap-4 text-base font-medium text-white">
+                        {app.name}
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"
+                          className="h-5 w-5 text-white/75 transition-transform motion-safe:group-hover/app:translate-x-0.5 motion-safe:group-hover/app:-translate-y-0.5">
+                          <path d="M5 19 19 5M6 5h13v13" />
+                        </svg>
+                      </span>
+                      <span className="mt-1 block text-sm leading-6 text-white/72 md:text-base md:leading-7">{app.description}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
         </div>
