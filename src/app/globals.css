@@ -393,6 +393,54 @@ a {
   text-align: center;
 }
 
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+    transform: translateY(0.55em);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-0.15em);
+    transform: translateY(0);
+  }
+}
+
+@keyframes about-word {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Let the heading and words take over from the usual block fade. */
+  .about-copy [data-reveal] {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .about-copy > .is-visible > :is(p:first-child, h2) {
+    animation: about-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .about-copy > .is-visible > h2 {
+    animation-delay: 110ms;
+  }
+
+  .about-words.is-visible > span {
+    animation: about-word 360ms ease-out backwards;
+    animation-delay: calc(270ms + var(--word-index) * 22ms);
+  }
+
+  .about-copy:focus-within [data-reveal] {
+    opacity: 1;
+  }
+
+  .about-copy:focus-within .about-words > span {
+    animation: none;
+  }
+}
+
 @keyframes assistant-slide-in {
   from { transform: translateX(var(--slide-from)); }
   to { transform: none; }

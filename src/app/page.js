@@ -36,6 +36,26 @@ function SectionHeader({ eyebrow, title, description, align = "left" }) {
   );
 }
 
+function AboutBio({ bio }) {
+  const words = `${bio.join(" ")} Thanks for stopping by, and feel free to`.split(" ");
+
+  return (
+    <span className="about-words block" data-reveal>
+      {words.map((word, index) => (
+        <span key={index} style={{ "--word-index": index }}>{word + " "}</span>
+      ))}
+      <span style={{ "--word-index": words.length }}>
+        <a
+          href="#projects"
+          className="text-white/90! underline! decoration-white/40! underline-offset-4 hover:text-white! hover:decoration-white!"
+        >
+          explore my projects
+        </a>.
+      </span>
+    </span>
+  );
+}
+
 function ProjectLinks({ project, onAsk }) {
   const projectUrl = project.link || "#";
   const codeUrl = project.codeLink || "#";
@@ -483,21 +503,11 @@ export default function HomePage() {
             )}
           </div>
 
-          <div data-reveal>
+          <div className="about-copy">
             <SectionHeader
               eyebrow="About Me"
               title="Hi, I'm Misha Semenov"
-              description={
-                <>
-                  {about.bio.join(" ")} Thanks for stopping by, and feel free to{" "}
-                  <a
-                    href="#projects"
-                    className="text-white/90! underline! decoration-white/40! underline-offset-4 hover:text-white! hover:decoration-white!"
-                  >
-                    explore my projects
-                  </a>.
-                </>
-              }
+              description={<AboutBio bio={about.bio} />}
             />
           </div>
         </div>
