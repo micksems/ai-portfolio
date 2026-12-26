@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 
 import { portfolioData } from "@/data/portfolioData";
 
-const sectionClass = "relative mx-auto w-full max-w-6xl px-6 py-16 md:px-10 md:py-24";
+const sectionClass = "relative mx-auto w-full max-w-6xl px-6 py-14 md:px-10 md:py-20 lg:py-22";
 const cardClass =
-  "group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.055]";
+  "group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 xl:p-9 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.055]";
 const actionButtonClass =
   "inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-white/[0.03] px-6 text-sm font-medium transition-all duration-200 hover:border-white/32 hover:bg-white/[0.07]";
 const navItems = [
@@ -111,14 +111,14 @@ function ProjectCard({ project, hidden, onAsk }) {
     >
       <div>
         <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">{project.subtitle}</p>
-        <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">{project.title}</h3>
-        <p className="mt-5 text-sm leading-6 text-white/72 md:text-base md:leading-7">{project.description}</p>
+        <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">{project.title}</h3>
+        <p className="mt-4 text-sm leading-6 text-white/75 md:text-base md:leading-7">{project.description}</p>
         {project.outcome ? (
           <p className="mt-4 text-sm italic leading-6 text-white/48">{project.outcome}</p>
         ) : null}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-7">
         <div className="flex flex-wrap gap-2.5">
           {project.tools.map((tool) => (
             <span
@@ -190,7 +190,7 @@ function CourseworkTicker({ coursework, workshops }) {
   }
 
   return (
-    <section className="relative w-full overflow-x-hidden py-14 md:py-16">
+    <section className="relative w-full overflow-x-hidden py-10 md:py-14">
       <p className="mx-auto max-w-6xl px-6 text-center text-sm font-semibold uppercase tracking-[0.34em] text-white/58 md:px-10 md:text-base" data-reveal>
         Coursework &amp; Workshops
       </p>
@@ -235,7 +235,6 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [profileImageError, setProfileImageError] = useState(false);
-  const [heroCycleCount, setHeroCycleCount] = useState(0);
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeError, setResumeError] = useState("");
   const [resumeConfirmation, setResumeConfirmation] = useState("");
@@ -298,29 +297,6 @@ export default function HomePage() {
     return () => {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const mobileQuery = window.matchMedia("(max-width: 640px)");
-    let intervalId;
-
-    const startHeroCycle = () => {
-      window.clearInterval(intervalId);
-      const intervalLength = mobileQuery.matches ? 4200 : 2800;
-
-      intervalId = window.setInterval(() => {
-        setHeroCycleCount((count) => count + 1);
-      }, intervalLength);
-    };
-
-    startHeroCycle();
-    mobileQuery.addEventListener("change", startHeroCycle);
-
-    return () => {
-      window.clearInterval(intervalId);
-      mobileQuery.removeEventListener("change", startHeroCycle);
     };
   }, []);
 
@@ -443,12 +419,12 @@ export default function HomePage() {
             <h1 className="mt-6 text-5xl font-semibold leading-[1.01] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[clamp(3.5rem,5.8vw,4.375rem)]">
               <span className="block">{personal.heroTitle[0]}</span>
               <span className="block">{personal.heroTitle[1]}</span>
+              <span className="sr-only">{personal.heroTitle[2].replace("->", "to")}</span>
               <span className="hero-word-wrap mt-1 block" aria-hidden="true">
-                <span className="hero-word hero-word-primary">
-                  <span className="numbers-text">Numbers</span>
-                </span>
-                <span key={`solutions-${heroCycleCount}`} className="hero-word hero-word-secondary">
+                <span className="hero-roll">
+                  <span>Numbers</span>
                   <span className="solutions-text">Solutions</span>
+                  <span>Numbers</span>
                 </span>
               </span>
             </h1>
@@ -471,7 +447,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero-stats rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-7" data-reveal>
-            <div className="grid grid-cols-2 auto-rows-fr gap-3">
+            <div className="grid grid-cols-2 auto-rows-fr gap-4">
               {metrics.stats.map((item, index) => (
                 <StatCard key={item.label} item={item} index={index} />
               ))}
@@ -530,7 +506,7 @@ export default function HomePage() {
             </button>
           ))}
         </div>
-        <div className="project-grid mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="project-grid mt-9 grid grid-cols-1 gap-6 md:mt-11 md:gap-8 lg:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} onAsk={chooseQuestion}
               hidden={category !== "All" && category !== project.group} />
@@ -543,8 +519,8 @@ export default function HomePage() {
           >
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Design</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">{ux.heading}</h3>
-              <p className="mt-5 text-sm leading-6 text-white/72 md:text-base md:leading-7">{ux.body}</p>
+              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">{ux.heading}</h3>
+              <p className="mt-4 text-sm leading-6 text-white/75 md:text-base md:leading-7">{ux.body}</p>
             </div>
 
             <div className="mt-6">
@@ -561,7 +537,7 @@ export default function HomePage() {
           >
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Product Design</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">Apps for New Yorkers</h3>
+              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">Apps for New Yorkers</h3>
               <ul className="mt-5 divide-y divide-white/10">
                 {apps.map((app) => (
                   <li key={app.name} className="py-4 first:pt-0 last:pb-0">
@@ -578,7 +554,7 @@ export default function HomePage() {
                           <path d="M5 19 19 5M6 5h13v13" />
                         </svg>
                       </span>
-                      <span className="mt-1 block text-sm leading-6 text-white/72 md:text-base md:leading-7">{app.description}</span>
+                      <span className="mt-2 block text-sm leading-6 text-white/75 md:text-base md:leading-7">{app.description}</span>
                     </a>
                   </li>
                 ))}
@@ -591,9 +567,9 @@ export default function HomePage() {
       <section id="ai" className={sectionClass}>
         <SectionHeader eyebrow="AI Assistant" title={ai.heading} description={ai.subtext} align="center" />
 
-        <div className="assistant-panels mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.12fr_0.88fr]">
+        <div className="assistant-panels mt-10 grid grid-cols-1 gap-6 md:mt-12 md:gap-8 lg:grid-cols-[1.12fr_0.88fr]">
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
-            <form onSubmit={handleAsk} className="flex flex-col gap-4">
+            <form onSubmit={handleAsk} className="flex flex-col gap-5">
               <label htmlFor="portfolio-question" className="text-sm text-white/56">
                 Your question
               </label>
@@ -639,7 +615,7 @@ export default function HomePage() {
 
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
             <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Choose a question to edit</p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3.5">
               {ai.sampleQuestions.map((item, index) => (
                 <button
                   key={item}
@@ -664,12 +640,19 @@ export default function HomePage() {
           <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">Let’s talk</h2>
         </div>
 
-        <div className="mx-auto mt-8 flex w-full max-w-3xl flex-col gap-4 md:flex-row">
+        <div className="mx-auto mt-10 flex w-full max-w-xl flex-col gap-4 sm:flex-row sm:gap-6">
           <a
             href={`mailto:${contact.publicEmail}`}
             data-reveal
-            className="inline-flex min-h-[56px] flex-1 items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-4 text-center text-base font-medium text-white transition-all duration-200 hover:border-white hover:bg-white"
+            className="contact-button"
           >
+            <svg aria-hidden="true" width="24" height="18" viewBox="0 0 44 33">
+              <path fill="#4285f4" d="M3 33h7V16L0 8.5V30a3 3 0 0 0 3 3Z" />
+              <path fill="#34a853" d="M34 33h7a3 3 0 0 0 3-3V8.5L34 16Z" />
+              <path fill="#fbbc04" d="M34 3.5V16l10-7.5v-4a4.5 4.5 0 0 0-7.2-3.6Z" />
+              <path fill="#ea4335" d="M10 16V3.5l12 9 12-9V16l-12 9Z" />
+              <path fill="#c5221f" d="M0 4.5v4L10 16V3.5L7.2 1A4.5 4.5 0 0 0 0 4.5Z" />
+            </svg>
             Email
           </a>
 
@@ -679,8 +662,13 @@ export default function HomePage() {
             rel="noreferrer"
             data-reveal
             style={{ transitionDelay: "60ms" }}
-            className="inline-flex min-h-[56px] flex-1 items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-4 text-center text-base font-medium text-white transition-all duration-200 hover:border-white hover:bg-white"
+            className="contact-button"
           >
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
+              <rect width="24" height="24" rx="2.6" fill="#0a66c2" />
+              <circle cx="5.55" cy="5.55" r="2.05" fill="white" />
+              <path fill="white" d="M3.8 9h3.5v11.2H3.8zM9.6 9h3.35v1.55H13a3.7 3.7 0 0 1 3.34-1.83c3.57 0 4.22 2.34 4.22 5.38v6.1h-3.49v-5.4c0-1.29-.02-2.95-1.8-2.95s-2.18 1.4-2.18 2.85v5.5H9.6Z" />
+            </svg>
             LinkedIn
           </a>
         </div>
