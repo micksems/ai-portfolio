@@ -16,6 +16,29 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def experience_headers(page):
+    """Read the fixed lines between experience bullets in visual order."""
+    rows = {}
+    for block in page.get_text('dict')['blocks']:
+        for line in block.get('lines', []):
+            for span in line['spans']:
+                x, y = span['origin']
+                rows.setdefault(round(y), []).append((x, span['text']))
+    lines = [' '.join(' '.join(t for _, t in sorted(row)).split())
+             for _, row in sorted(rows.items())]
+    section = lines[lines.index('EXPERIENCE') + 1:lines.index('PROJECTS')]
+    fixed = [line.replace('–', '-').replace('INTERNATIONAL MEDICAL CRISIS RESPONSE ALLIANCE (IMCRA)', 'IMCRA')
+             for line in section if line and not line.startswith('•')]
+    if not fixed:
+        raise ValueError('Missing master experience headers')
+    return fixed
+
+
+def verify_experience(master_page, output_page):
+    if experience_headers(master_page) != experience_headers(output_page):
+        raise ValueError('Experience entries or order differ from approved master')
+
+
 def check_master(path):
     import fitz
     with fitz.open(path) as doc:
@@ -80,12 +103,18 @@ def render(config):
         original_bullets = doc[0].get_text().count('•')
     experience = {342, 355, 368, 410, 423, 436, 478, 491, 504, 546, 559, 572, 614, 627, 640}
     editable = experience | {81, 94, 107, 681, 694, 707}
+    # A fourth project is editable only if the master already contains that row.
+    if any(int(span['origin'][1]) == 720 for span in spans):
+        editable.add(720)
     reports = []
     for job in config['jobs']:
+        if 'order' in job or 'experienceOrder' in job:
+            raise ValueError('Only the approved master determines experience order')
         changes = {int(y): text for y, text in job['changes'].items()}
         labels = {int(y): text for y, text in job['projectLabels'].items()}
         skill_labels = {int(y): text for y, text in job.get('skillLabels', {}).items()}
-        if (not set(changes).issubset(editable) or set(labels) != {681, 694, 707}
+        if (not set(changes).issubset(editable) or set(labels) not in ({681, 694, 707}, {681, 694, 707, 720})
+                or not set(labels).issubset(editable) or (720 in changes) != (720 in labels)
                 or (skill_labels and set(skill_labels) != {81, 94, 107})):
             raise ValueError('Unexpected master layout edit')
         labels.update(skill_labels)
@@ -108,12 +137,14 @@ def render(config):
             font = fonts[kind][0]
             text = span['text']
             if baseline in labels:
-                label = labels[baseline]
+                label = labels[baseline].rstrip() + ' '
                 x = 36 if bold else 36 + fonts['bold'][0].text_length(label, fontsize=span['size'])
                 if bold:
                     text = label
+                else:
+                    text = text.lstrip()
             if baseline in changes and not bold and (baseline not in experience or x == 53):
-                text = ('• ' if baseline in experience else '') + changes[baseline]
+                text = ('• ' if baseline in experience else '') + changes[baseline].strip()
             if any(not font.has_glyph(ord(c)) for c in text):
                 raise ValueError('Font lacks a required character; use a complete approved font source')
             width = font.text_length(text, fontsize=span['size'])
@@ -159,6 +190,8 @@ def render(config):
         doc.close()
         with fitz.open(output) as final:
             page = final[0]
+            with fitz.open(masterpath) as source:
+                verify_experience(source[0], page)
             text = page.get_text()
             if len(final) != 1 or text.count('•') != original_bullets:
                 raise ValueError('Master structure changed')
