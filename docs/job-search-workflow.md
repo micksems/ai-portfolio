@@ -2,12 +2,7 @@
 
 ## November 17, 2026 — candidate evidence source corrections
 
-- **IMCRA**: Senior Associate, New York, **November 2025–present**. Use the
-  correct start date in every newly generated or revised resume, and consider
-  its recent analytics/outreach, medical-community partnership, CRM/spreadsheet
-  tracking and multilingual coordination work for matching job descriptions.
-  Old January 2026 records are superseded. No invented clinical credentials or
-  outreach volume.
+- **IMCRA**: Use the master for dates. Consider verified medical partnerships, outreach tracking and multilingual coordination when relevant.
 - **DataAnnotation**: User reports access to all 14 public role categories;
   the canonical `DataAnnotation Roles` tab records the 133 public titles
   reviewed November 17, 2026. Access is separate from confirmed completed
@@ -248,23 +243,9 @@ Preserve date-only precision; never infer an application from preparation or a s
    For same-title aliases require `distinctRoleReview` with comparedKey, decision=distinct,
    employerSource, employerQuote in the JD, and an actual team/duties/program difference.
    A shortfall is incomplete, not silently erased.
-5. **Draft and render only after passing preflight:** Treat the master as verified facts and style, not inherited experience copy.
-   Review each experience slot; replace it or explicitly retain the pinned master bullet with
-   authoringReview.retainedBaselines. Do not rewrite all fifteen bullets for wording differences. Each plan has authoringReview with roleFocus,
-   evidenceSelections mapping each primary duty to a baseline/sourceIds/rationale, projectChoices
-   explaining the three selected projects and scopeLimit, and comparisonDecision. Select evidence and projects for actual duties. Retain strong directly relevant bullets.
-   Explain evidence selection and positioning; synonym swaps and keyword edits are not substantive work.
-   Be assertive and write what the candidate *did* and *produced*, choosing the most
-   relevant actual examples from the UN, AI evaluation, Camp Vega, Lewis and analytics
-   projects. Connect tasks by common workflow even if the industry/tool differs.
-   Keep limits and risk in the private evidence record, not as gratuitous apologies
-   in every resume bullet. Do not claim tools, ownership, levels or results that were
-   not actually demonstrated. The runner checks this boundary; an operator still
-   reviews semantic relevance. No arbitrary changed-word percentage.
-   Optional skillLabels may reorder the three skills categories to put the role focus first.
-   **Render:** `plans.json` is an array keyed by canonical requisition, with reviewed `changes`
-   (baseline:text) and `projectLabels` (681/694/707:label). The pinned-master renderer preserves geometry,
-   chronology, education/experience structure and links. No model writes code or invents bullets inside
+5. **Draft and render after preflight:** Use the approved master identified in Candidate. Apply the live Resume instruction in Rules. Use the pinned renderer directly, never a custom layout or an employer priority list.
+   In plans.json, key each plan by requisition. Provide changes by baseline, optional skillLabels and projectLabels (681/694/707, plus 720 when replacing an existing fourth project). Keep authoringReview with roleFocus, evidenceSelections (baseline/sourceIds/rationale), retainedBaselines for unchanged experience bullets, projectChoices with rationale and scopeLimit, and comparisonDecision.
+   Only changes, projectLabels, skillLabels, identity, master, fonts and renderer code invalidate a PDF;
    the renderer. Only changes, projectLabels, skillLabels, identity, master, fonts and renderer code invalidate a PDF;
    writing-review rationale and other non-rendering metadata do not. In particular, a new read timestamp, score or publishing retry
    does not. Actual text/bounds/fonts/links are checked and PNG/text companions are produced.
