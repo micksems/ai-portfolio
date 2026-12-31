@@ -235,6 +235,33 @@ a {
   color: var(--accent);
 }
 
+.hero-light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(53.75rem, 100svh);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 47% 55% at 77% 25%, rgb(216 173 54 / 13.8%), transparent),
+    radial-gradient(ellipse 44% 45% at 42% 0%, rgb(255 255 255 / 5%), transparent);
+}
+
+.hero-actions > :is(a, button) {
+  min-height: 3rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.hero-actions > :not(:first-child) {
+  color: #e5e5e8;
+  border-color: rgb(255 255 255 / 28%);
+}
+
+.hero-actions > :not(:first-child):is(:hover, :focus-visible) {
+  color: #fff;
+  border-color: rgb(255 255 255 / 54%);
+}
+
 .hero-actions > a:first-child {
   background: #f5f5f7;
   color: #0b0b0c;
@@ -253,9 +280,31 @@ a {
   border-color: rgb(229 198 105 / 38%);
 }
 
-.project-grid article > div:first-child > p:first-child {
+.project-category {
   color: var(--accent);
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.0625rem;
+  border-radius: 999px;
+  background: #f3f3f4;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 160ms;
+}
+
+.project-action:is(:hover, :focus-visible) {
+  background: var(--accent);
 }
 
 .project-grid h3 {
@@ -298,15 +347,22 @@ a {
   inset: -7px 0;
 }
 
+.project-filters button {
+  color: #dbdbdd;
+  border-color: rgb(255 255 255 / 27%);
+  transition: color 160ms, background-color 160ms, border-color 160ms;
+}
+
 .course-toggle:hover,
 .project-filters button:hover {
   border-color: #ffffff70;
 }
 
 .project-filters [aria-pressed="true"] {
-  border-color: rgb(229 198 105 / 55%);
-  color: var(--accent);
-  background: rgb(229 198 105 / 9%);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #15140f;
+  font-weight: 600;
 }
 
 .coursework-track {
@@ -422,6 +478,20 @@ a {
   }
 }
 
+.portfolio-field {
+  border-color: #696970;
+  transition: border-color 160ms;
+}
+
+.portfolio-field::placeholder {
+  color: #a5a5aa;
+  opacity: 1;
+}
+
+.portfolio-field:focus {
+  border-color: var(--accent);
+}
+
 .assistant-answer:not(:empty) {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
@@ -435,13 +505,13 @@ a {
 .contact-button {
   display: inline-flex;
   flex: 1;
-  gap: 0.8rem;
+  gap: 0.75rem;
   align-items: center;
   justify-content: center;
   min-height: 3.75rem;
   padding: 1rem 1.5rem;
-  background: rgb(255 255 255 / 4%);
-  border: 1px solid rgb(255 255 255 / 22%);
+  background: #141415;
+  border: 1px solid rgb(255 255 255 / 26%);
   border-radius: 999px;
   font-weight: 550;
   transition: background-color 180ms, border-color 180ms, color 180ms;
@@ -477,9 +547,9 @@ a {
   .hero-stats .grid { gap: 0.75rem; }
   .hero-stats .grid > div { padding-inline: 0.4rem; }
   .hero-stats p:first-child { font-size: clamp(1.45rem, 7vw, 1.875rem); }
-  .hero-stats p:last-child { font-size: 0.8rem; text-wrap: balance; }
+  .hero-stats p:last-child { font-size: 0.8rem; }
   .portfolio textarea { min-width: 0; width: 100%; }
-  .hero-actions > :is(button, a) { font-size: 0.875rem; padding-inline: 1rem; }
+  .hero-actions > :is(button, a) { padding-inline: 1rem; }
   .project-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
   .project-filters button { padding-inline: 0.35rem; }
   .portfolio #ai button { font-size: 0.875rem; }
