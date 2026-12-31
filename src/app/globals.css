@@ -68,6 +68,7 @@ a {
 
 .hero-word-wrap {
   --step: 1.14em;
+  --hero-cycle: 6s;
   height: var(--step);
   overflow: hidden;
   mask-image: linear-gradient(transparent, black 9% 91%, transparent);
@@ -77,7 +78,7 @@ a {
   display: block;
   font-weight: 700;
   color: #98989f;
-  animation: hero-roll 6s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+  animation: hero-roll var(--hero-cycle) cubic-bezier(0.65, 0, 0.25, 1) infinite;
 }
 
 .hero-roll > span {
@@ -87,14 +88,48 @@ a {
 }
 
 .solutions-text {
-  color: var(--accent);
-  background: linear-gradient(106deg, #d9b551, #f9e5a7 48%, #d9b551) text;
-  -webkit-text-fill-color: transparent;
   width: fit-content;
+  /* Leave room for the final s beyond the heading’s tight letter spacing. */
+  padding-inline-end: 0.08em;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .solutions-text {
+      background-image: linear-gradient(
+        106deg,
+        #dbb64d 38%,
+        #f2cb60 42%,
+        #ffe89c 46%,
+        #fff9dd 49%,
+        #fffefa 50%,
+        #fff5c0 52%,
+        #ffe184 56%,
+        #dbb64d 62%
+      );
+      background-size: 280% 100%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gold-sweep var(--hero-cycle) linear infinite;
+    }
+  }
+}
+
+/* A wider-than-text gradient travels right to left as Solutions settles.
+   Both ends are plain gold, so the reset stays invisible. */
+@keyframes gold-sweep {
+  0%, 44% { background-position: 0% center; }
+  82%, 100% { background-position: 100% center; }
 }
 
 @media (max-width: 1023px) {
-  .solutions-text { margin-inline: auto; }
+  .solutions-text {
+    margin-inline: auto;
+    padding-inline-start: 0.08em;
+  }
 }
 
 /* The third line repeats the first, so the wrap between cycles is invisible. */
@@ -177,10 +212,6 @@ a {
     animation: none;
     transform: translateY(calc(-1 * var(--step)));
   }
-}
-
-@media (forced-colors: active) {
-  .solutions-text { -webkit-text-fill-color: currentColor; }
 }
 
 .portfolio {
