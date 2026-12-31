@@ -1,16 +1,37 @@
 "use client";
 
 import emailjs from "@emailjs/browser";
+import localFont from "next/font/local";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { portfolioData } from "@/data/portfolioData";
 
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--portfolio-sans",
+  adjustFontFallback: false,
+});
+
+// Only the two words in the rotating headline use these small font subsets.
+const numbers = localFont({
+  src: "./fonts/numbers.woff2",
+  weight: "200 800",
+  style: "italic",
+  variable: "--numbers-serif",
+  adjustFontFallback: false,
+});
+
+const solutions = localFont({
+  src: "./fonts/solutions.woff2",
+  weight: "400",
+  variable: "--solutions-marker",
+  adjustFontFallback: false,
+});
+
 const sectionClass = "relative mx-auto w-full max-w-6xl px-6 py-14 md:px-10 md:py-20 lg:py-22";
-const cardClass =
-  "group flex h-full flex-col justify-between rounded-3xl border border-white/16 bg-[#111112] p-6 sm:p-8 xl:p-9 transition-all duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-[#151517]";
-const actionButtonClass =
-  "inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-white/[0.03] px-6 text-sm font-medium transition-all duration-200 hover:border-white/32 hover:bg-white/[0.07]";
+const cardClass = "project-card flex h-full flex-col justify-between";
 const navItems = [
   { label: "About", id: "about" },
   { label: "Projects", id: "projects" },
@@ -28,31 +49,20 @@ function SectionHeader({ eyebrow, title, description, align = "left" }) {
   return (
     <div className={`max-w-2xl ${alignment}`} data-reveal>
       {eyebrow ? (
-        <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">{eyebrow}</p>
+        <p className="section-label">{eyebrow}</p>
       ) : null}
-      <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">{title}</h2>
-      {description ? <p className="mt-4 text-sm leading-7 text-white/75 md:text-base">{description}</p> : null}
+      <h2 className="section-heading">{title}</h2>
+      {description ? <p className="section-intro">{description}</p> : null}
     </div>
   );
 }
 
 function AboutBio({ bio }) {
-  const words = `${bio.join(" ")} Thanks for stopping by, and feel free to`.split(" ");
-
   return (
-    <span className="about-words block" data-reveal>
-      {words.map((word, index) => (
-        <span key={index} style={{ "--word-index": index }}>{word + " "}</span>
-      ))}
-      <span style={{ "--word-index": words.length }}>
-        <a
-          href="#projects"
-          className="text-white/90! underline! decoration-white/40! underline-offset-4 hover:text-white! hover:decoration-white!"
-        >
-          explore my projects
-        </a>.
-      </span>
-    </span>
+    <>
+      {bio.join(" ")} Thanks for stopping by, and feel free to{" "}
+      <a href="#projects" className="underline underline-offset-4">explore my projects</a>.
+    </>
   );
 }
 
@@ -64,7 +74,7 @@ function ProjectLinks({ project, onAsk }) {
   const duplicateLinks = hasProjectUrl && hasCodeUrl && projectUrl === codeUrl;
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[#dbdbde]">
+    <div className="project-links mt-6 flex flex-wrap items-center gap-3 text-sm sm:gap-4">
       {project.question || project.action ? (
         <a href="#ai" className="project-action"
           aria-label={project.action || `Ask about ${project.title}`}
@@ -90,7 +100,7 @@ function ProjectLinks({ project, onAsk }) {
           aria-label={`View code for ${project.title}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 text-sm transition-colors duration-200 hover:text-white"
+          className="code-link inline-flex min-h-11 items-center gap-2"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
             <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.41-4.04-1.41-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.22 1.84 1.22 1.08 1.8 2.82 1.28 3.5.98.11-.76.42-1.28.77-1.58-2.67-.3-5.47-1.31-5.47-5.86 0-1.3.47-2.36 1.23-3.19-.12-.3-.53-1.52.12-3.17 0 0 1.01-.32 3.3 1.22a11.6 11.6 0 0 1 6 0c2.28-1.54 3.29-1.22 3.29-1.22.66 1.65.25 2.87.12 3.17.77.83 1.23 1.89 1.23 3.19 0 4.56-2.8 5.55-5.48 5.85.43.37.81 1.1.81 2.23v3.31c0 .32.21.69.83.58A12 12 0 0 0 12 .5Z" />
@@ -111,22 +121,17 @@ function ProjectCard({ project, hidden, onAsk }) {
     >
       <div>
         <p className="project-category">{project.subtitle}</p>
-        <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">{project.title}</h3>
-        <p className="mt-4 text-[15px] leading-6 text-[#d7d7dc] md:text-base md:leading-7 md:text-white/75">{project.description}</p>
+        <h3 className="project-title">{project.title}</h3>
+        <p className="project-description">{project.description}</p>
         {project.outcome ? (
-          <p className="mt-4 text-sm italic leading-6 text-white/48">{project.outcome}</p>
+          <p className="mt-4 text-sm italic leading-6 text-[var(--muted)]">{project.outcome}</p>
         ) : null}
       </div>
 
       <div className="mt-7">
-        <div className="flex flex-wrap gap-2.5">
+        <div className="project-tools">
           {project.tools.map((tool) => (
-            <span
-              key={tool}
-              className="inline-flex items-center rounded-md border border-white/5 bg-[#242425] px-[9px] py-1 text-xs text-[#d8d8dc]"
-            >
-              {tool}
-            </span>
+            <span key={tool}>{tool}</span>
           ))}
         </div>
 
@@ -136,16 +141,11 @@ function ProjectCard({ project, hidden, onAsk }) {
   );
 }
 
-function StatCard({ item, index }) {
+function StatCard({ item }) {
   return (
-    <div
-      key={item.label}
-      data-reveal
-      style={{ transitionDelay: `${index * 60}ms` }}
-      className="flex h-full min-h-[112px] flex-col justify-start rounded-2xl border border-white/13 bg-[#0c0c0d]/70 px-4 py-5 text-center"
-    >
-      <p className="text-3xl leading-[1.2] font-semibold tracking-[-0.03em] text-white tabular-nums">{item.value}</p>
-      <p className="mt-2 text-sm leading-5 text-balance text-[#c3c3c8]">{item.label}</p>
+    <div>
+      <p className="stat-value tabular-nums">{item.value}</p>
+      <p className="stat-label">{item.label}</p>
     </div>
   );
 }
@@ -191,7 +191,7 @@ function CourseworkTicker({ coursework, workshops }) {
 
   return (
     <section className="relative w-full overflow-x-hidden py-10 md:py-14">
-      <p className="mx-auto max-w-6xl px-6 text-center text-sm font-semibold uppercase tracking-[0.34em] text-white/58 md:px-10 md:text-base" data-reveal>
+      <p className="section-label mx-auto max-w-6xl px-6 text-center md:px-10" data-reveal>
         Coursework &amp; Workshops
       </p>
       <div
@@ -381,29 +381,20 @@ export default function HomePage() {
   }
 
   return (
-    <main className="portfolio relative min-h-screen bg-[#050505] text-white">
+    <main className={`portfolio relative min-h-screen ${inter.variable} ${numbers.variable} ${solutions.variable}`}>
       <div className="hero-light" aria-hidden="true" />
 
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between px-4 py-2 md:flex-row md:px-10 md:py-4">
-          <a
-            href="#home"
-            className="text-sm font-medium tracking-[0.2em] text-white/90 transition-colors duration-200 hover:text-white"
-          >
-            {personal.name}
-          </a>
+      <header className="site-header sticky top-0 z-50 backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 py-2 md:flex-row md:px-10 md:py-2.5">
+          <a href="#home" className="site-name">{personal.name}</a>
 
-          <nav aria-label="Portfolio" className="flex items-center gap-1 text-sm text-white/60 md:gap-6">
+          <nav aria-label="Portfolio" className="flex items-center gap-1 sm:gap-3 md:gap-6">
             {navItems.map((item) => (
               <a
                 key={item.id}
                 aria-current={activeSection === item.id ? "location" : undefined}
                 href={`#${item.id}`}
-                className={`rounded-full px-2 py-2.5 md:px-3 md:py-1.5 transition-all duration-200 ${
-                  activeSection === item.id
-                    ? "bg-white/10 text-white"
-                    : "text-white/60 hover:bg-white/8 hover:text-white"
-                }`}
+                className="inline-flex min-h-11 items-center px-2 md:px-3"
               >
                 {item.label}
               </a>
@@ -413,30 +404,34 @@ export default function HomePage() {
       </header>
 
       <section id="home" className={sectionClass}>
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.28fr_0.72fr]">
+        <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-[1.27fr_.81fr] lg:gap-11">
           <div className="max-w-3xl text-center lg:text-left" data-reveal>
-            <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">{personal.location}</p>
-            <h1 className="mt-6 text-5xl font-semibold leading-[1.01] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[clamp(3.5rem,5.8vw,4.375rem)]">
+            <p className="section-label">{personal.location}</p>
+            <h1>
               <span className="block">{personal.heroTitle[0]}</span>
               <span className="block">{personal.heroTitle[1]}</span>
               <span className="sr-only">{personal.heroTitle[2].replace("->", "to")}</span>
-              <span className="hero-word-wrap mt-1 block" aria-hidden="true">
+              <span className="hero-word-wrap" aria-hidden="true">
                 <span className="hero-roll">
-                  <span>Numbers</span>
-                  <span className="solutions-text">Solutions</span>
-                  <span>Numbers</span>
+                  <span className="numbers-text">Numbers</span>
+                  <span className="solutions-line">
+                    <span className="solutions-text">
+                      Solutions
+                      <svg className="marker-stroke" viewBox="0 0 300 19" fill="currentColor">
+                        <path d="M2 12 Q100 -2 245 4 L274 6 L269 6 L299 9 Q164 4 61 13 L90 12 L13 19 L17 17 L4 18 L0 15 Z" />
+                        <path d="M50 16 Q74 12 133 11 L100 13 Z M280 5 L295 7 L287 7 Z" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span className="numbers-text">Numbers</span>
                 </span>
               </span>
             </h1>
 
-            <div className="hero-actions mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#projects" aria-label="View projects" className={actionButtonClass}>
-                View projects
-              </a>
-              <a href="#ai" aria-label="Ask the assistant" className={actionButtonClass}>
-                Ask AI
-              </a>
-              <button type="button" aria-haspopup="dialog" onClick={openResumeModal} className={actionButtonClass}>
+            <div className="hero-actions">
+              <a href="#projects" aria-label="View projects" className="hero-primary">View projects</a>
+              <a href="#ai" aria-label="Ask the assistant" className="hero-secondary">Ask AI</a>
+              <button type="button" aria-haspopup="dialog" onClick={openResumeModal} className="hero-secondary">
                 Request resume
               </button>
             </div>
@@ -446,12 +441,10 @@ export default function HomePage() {
             ) : null}
           </div>
 
-          <div className="hero-stats rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-7" data-reveal>
-            <div className="grid grid-cols-2 auto-rows-fr gap-4">
-              {metrics.stats.map((item, index) => (
-                <StatCard key={item.label} item={item} index={index} />
-              ))}
-            </div>
+          <div className="hero-stats" data-reveal>
+            {metrics.stats.map((item) => (
+              <StatCard key={item.label} item={item} />
+            ))}
           </div>
         </div>
       </section>
@@ -506,7 +499,7 @@ export default function HomePage() {
             </button>
           ))}
         </div>
-        <div className="project-grid mt-9 grid grid-cols-1 gap-6 md:mt-11 md:gap-8 lg:grid-cols-2">
+        <div className="project-grid mt-6 grid grid-cols-1 gap-5 md:mt-9 md:gap-6 lg:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} onAsk={chooseQuestion}
               hidden={category !== "All" && category !== project.group} />
@@ -519,8 +512,8 @@ export default function HomePage() {
           >
             <div>
               <p className="project-category">Design</p>
-              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">{ux.heading}</h3>
-              <p className="mt-4 text-[15px] leading-6 text-[#d7d7dc] md:text-base md:leading-7 md:text-white/75">{ux.body}</p>
+              <h3 className="project-title">{ux.heading}</h3>
+              <p className="project-description">{ux.body}</p>
             </div>
 
             <div className="mt-6">
@@ -537,7 +530,7 @@ export default function HomePage() {
           >
             <div>
               <p className="project-category">Product Design</p>
-              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">Apps for New Yorkers</h3>
+              <h3 className="project-title">Apps for New Yorkers</h3>
               <ul className="mt-5 divide-y divide-white/10">
                 {apps.map((app) => (
                   <li key={app.name} className="py-4 first:pt-0 last:pb-0">
@@ -547,14 +540,14 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                       className="group/app block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
-                      <span className="flex items-center justify-between gap-4 text-base font-medium text-white">
+                      <span className="flex items-center justify-between gap-4 text-lg font-medium">
                         {app.name}
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"
                           className="h-5 w-5 text-white/75 transition-transform motion-safe:group-hover/app:translate-x-0.5 motion-safe:group-hover/app:-translate-y-0.5">
                           <path d="M5 19 19 5M6 5h13v13" />
                         </svg>
                       </span>
-                      <span className="mt-2 block text-[15px] leading-6 text-[#d7d7dc] md:text-base md:leading-7 md:text-white/75">{app.description}</span>
+                      <span className="project-description block">{app.description}</span>
                     </a>
                   </li>
                 ))}
@@ -568,9 +561,9 @@ export default function HomePage() {
         <SectionHeader eyebrow="AI Assistant" title={ai.heading} description={ai.subtext} align="center" />
 
         <div className="assistant-panels mt-10 grid grid-cols-1 gap-6 md:mt-12 md:gap-8 lg:grid-cols-[1.12fr_0.88fr]">
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
+          <div className="assistant-surface p-6 md:p-8">
             <form onSubmit={handleAsk} className="flex flex-col gap-5">
-              <label htmlFor="portfolio-question" className="text-sm text-[#c2c2c8]">
+              <label htmlFor="portfolio-question" className="field-caption">
                 Your question
               </label>
 
@@ -581,14 +574,14 @@ export default function HomePage() {
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
                 placeholder={ai.sampleQuestions[0]}
-                className="min-h-[160px] rounded-3xl portfolio-field border bg-black/40 px-5 py-4 text-white"
+                className="portfolio-field min-h-40 px-5 py-4"
               />
 
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
                   disabled={loading || !question.trim()}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-200 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="submit-button disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? "Thinking..." : "Ask AI"}
                 </button>
@@ -601,7 +594,7 @@ export default function HomePage() {
                     setAnswer("");
                   }}
                   disabled={loading}
-                  className={actionButtonClass}
+                  className="clear-button"
                 >
                   Clear
                 </button>
@@ -613,8 +606,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Choose a question to edit</p>
+          <div className="assistant-surface p-6 md:p-8">
+            <p className="field-caption">Choose a question to edit</p>
             <div className="mt-6 flex flex-wrap gap-3.5">
               {ai.sampleQuestions.map((item, index) => (
                 <button
@@ -624,7 +617,7 @@ export default function HomePage() {
                   style={{ transitionDelay: `${index * 60}ms` }}
                   disabled={loading}
                   onClick={() => chooseQuestion(item)}
-                  className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.05] px-4 py-2.5 text-left text-sm leading-6 text-white/72 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/22 hover:bg-white/[0.1] hover:text-white"
+                  className="sample-question"
                 >
                   {item}
                 </button>
@@ -636,11 +629,11 @@ export default function HomePage() {
 
       <section id="contact" className={sectionClass}>
         <div data-reveal className="text-center">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-white/65">Contact</p>
-          <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white md:text-4xl">Let’s talk</h2>
+          <p className="section-label">Contact</p>
+          <h2 className="section-heading">Let’s talk</h2>
         </div>
 
-        <div className="mx-auto mt-10 flex w-full max-w-xl flex-col gap-4 sm:flex-row sm:gap-6">
+        <div className="mx-auto mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
           <a
             href={`mailto:${contact.publicEmail}`}
             data-reveal
@@ -674,16 +667,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="pb-8 pt-4 text-center text-[13px] text-[#94949b]">
+      <footer className="pb-8 pt-4 text-center text-sm text-[var(--muted)]">
         &copy; 2026 Misha Semenov
       </footer>
 
       <dialog ref={resumeDialog} aria-labelledby="resume-title" className="resume-dialog">
-          <form onSubmit={handleResumeRequest} className="rounded-3xl border border-white/10 bg-[#0b0b0c] p-6 shadow-2xl">
+          <form onSubmit={handleResumeRequest} className="rounded-3xl border border-white/10 bg-[var(--panel)] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 id="resume-title" className="text-xl font-semibold text-white">Request my resume</h3>
-                <p className="mt-2 text-sm leading-6 text-[#c2c2c8]">
+                <h3 id="resume-title" className="text-xl font-semibold">Request my resume</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--copy)]">
                   Where should I send it?
                 </p>
               </div>
@@ -691,7 +684,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={closeResumeModal}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 pb-[1px] text-xl leading-none text-[#c2c2c8] transition-colors duration-200 hover:text-white"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/10 pb-[1px] text-xl leading-none text-[var(--copy)] transition-colors duration-200 hover:text-white"
                 aria-label="Close resume request modal"
               >
                 ×
@@ -710,7 +703,7 @@ export default function HomePage() {
                   if (resumeError) setResumeError("");
                 }}
                 placeholder="Your email address"
-                className="w-full rounded-2xl portfolio-field border bg-black/40 px-4 py-3 text-white"
+                className="portfolio-field w-full px-4 py-3"
               />
               {resumeError ? <p className="mt-2 text-sm text-red-300">{resumeError}</p> : null}
             </div>
@@ -719,14 +712,14 @@ export default function HomePage() {
               <button
                 type="submit"
                 disabled={resumeSending}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-200 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-70"
+                className="submit-button disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {resumeSending ? "Sending..." : "Send Request"}
               </button>
               <button
                 type="button"
                 onClick={closeResumeModal}
-                className="text-sm text-[#c2c2c8] transition-colors duration-200 hover:text-white"
+                className="text-sm text-[var(--copy)] transition-colors duration-200 hover:text-white"
               >
                 Cancel
               </button>
