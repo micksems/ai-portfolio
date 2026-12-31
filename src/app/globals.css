@@ -164,8 +164,9 @@ a {
 .hero-word-wrap {
   --hero-cycle: 6s;
   display: block;
-  height: 1.5em;
-  margin-top: 0.06em;
+  height: 1.22em;
+  height: round(nearest, 1.22em, 1px);
+  margin-top: 0;
   overflow: hidden;
   mask-image: linear-gradient(transparent, black 4% 96%, transparent);
 }
@@ -190,20 +191,10 @@ a {
 }
 
 .solutions-text {
-  position: relative;
-  color: var(--accent);
-  font: 400 1.055em/1.25 var(--solutions-marker), var(--portfolio-sans), sans-serif;
-  letter-spacing: -0.006em;
-  transform: rotate(-2.6deg) skewX(-10deg) translateY(-0.05em);
-  padding-inline: 0.08em;
-}
-
-.marker-stroke {
-  position: absolute;
-  width: 94%;
-  left: 3%;
-  top: 78%;
-  overflow: visible;
+  --graphite-gold: #e6c58c;
+  color: var(--graphite-gold);
+  padding-inline-end: 0.08em;
+  line-height: 1.14;
 }
 
 /* The duplicate first word rolls into the same spot as the start frame. */
@@ -217,8 +208,7 @@ a {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .solutions-text {
       background-image: linear-gradient(106deg,
-        var(--accent) 38%, #ffdfa5 44%, #fff5d4 48%, #fffefa 50%,
-        #fff5d4 52%, #ffdfa5 56%, var(--accent) 62%);
+        var(--graphite-gold) 42%, #fff8df 48%, #fff8df 50%, var(--graphite-gold) 58%);
       background-size: 280% 100%;
       background-repeat: no-repeat;
       -webkit-background-clip: text;
@@ -537,6 +527,7 @@ a {
   #home { padding-block: 3rem; }
   #home h1 { font-size: clamp(1.75rem, 9.5vw, 3.9375rem); }
   .hero-actions, .hero-roll > span { justify-content: center; }
+  .solutions-text { padding-inline-start: 0.08em; }
   .hero-stats { width: min(100%, 30.625rem); margin-inline: auto; text-align: center; }
   .hero-stats > div { padding-block: 1.3125rem; }
   .stat-value { font-size: 2.25rem; }

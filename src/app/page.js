@@ -14,19 +14,12 @@ const inter = localFont({
   adjustFontFallback: false,
 });
 
-// Only the two words in the rotating headline use these small font subsets.
+// Only “Numbers” uses this small italic subset.
 const numbers = localFont({
   src: "./fonts/numbers.woff2",
   weight: "200 800",
   style: "italic",
   variable: "--numbers-serif",
-  adjustFontFallback: false,
-});
-
-const solutions = localFont({
-  src: "./fonts/solutions.woff2",
-  weight: "400",
-  variable: "--solutions-marker",
   adjustFontFallback: false,
 });
 
@@ -381,7 +374,7 @@ export default function HomePage() {
   }
 
   return (
-    <main className={`portfolio relative min-h-screen ${inter.variable} ${numbers.variable} ${solutions.variable}`}>
+    <main className={`portfolio relative min-h-screen ${inter.variable} ${numbers.variable}`}>
       <div className="hero-light" aria-hidden="true" />
 
       <header className="site-header sticky top-0 z-50 backdrop-blur-xl">
@@ -415,13 +408,7 @@ export default function HomePage() {
                 <span className="hero-roll">
                   <span className="numbers-text">Numbers</span>
                   <span className="solutions-line">
-                    <span className="solutions-text">
-                      Solutions
-                      <svg className="marker-stroke" viewBox="0 0 300 19" fill="currentColor">
-                        <path d="M2 12 Q100 -2 245 4 L274 6 L269 6 L299 9 Q164 4 61 13 L90 12 L13 19 L17 17 L4 18 L0 15 Z" />
-                        <path d="M50 16 Q74 12 133 11 L100 13 Z M280 5 L295 7 L287 7 Z" />
-                      </svg>
-                    </span>
+                    <span className="solutions-text">Solutions</span>
                   </span>
                   <span className="numbers-text">Numbers</span>
                 </span>
