@@ -57,10 +57,10 @@ function QuestionGroup({ questions, side, loading, onChoose }) {
           onClick={() => onChoose(item)}
           className="sample-question"
         >
-          {item}
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-            <path d="M3.5 10h13M11 4.5l5.5 5.5L11 15.5" />
+            <path d="M15 15 5 5M14 5H5v9" />
           </svg>
+          {item}
         </button>
       ))}
     </div>
@@ -585,7 +585,7 @@ export default function HomePage() {
 
         <div className="assistant-panels" ref={panelsRef}>
           <form onSubmit={handleAsk} className="question-composer">
-            <label htmlFor="portfolio-question" className="field-caption">
+            <label htmlFor="portfolio-question" className="sr-only">
               Your question
             </label>
             <textarea
@@ -594,7 +594,7 @@ export default function HomePage() {
               readOnly={loading}
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
-              placeholder="Type here or pick a question"
+              placeholder="Your question"
               className="portfolio-field"
               rows={1}
             />
@@ -617,11 +617,11 @@ export default function HomePage() {
               </button>
             </div>
           </form>
-          <QuestionGroup side="left" questions={ai.sampleQuestions.slice(0, 3)} loading={loading} onChoose={chooseQuestion} />
-          <QuestionGroup side="right" questions={ai.sampleQuestions.slice(3)} loading={loading} onChoose={chooseQuestion} />
           <div role="status" className="assistant-answer">
             {loading ? "Looking through my project notes…" : answer}
           </div>
+          <QuestionGroup side="left" questions={ai.sampleQuestions.slice(0, 3)} loading={loading} onChoose={chooseQuestion} />
+          <QuestionGroup side="right" questions={ai.sampleQuestions.slice(3)} loading={loading} onChoose={chooseQuestion} />
         </div>
       </section>
 
@@ -630,7 +630,7 @@ export default function HomePage() {
           <h2 className="section-heading">Contact me</h2>
         </div>
 
-        <div className="mx-auto mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
+        <div className="contact-links">
           <a
             href={`mailto:${contact.publicEmail}`}
             data-reveal

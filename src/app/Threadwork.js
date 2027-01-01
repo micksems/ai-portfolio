@@ -108,7 +108,7 @@ export default function Threadwork({ panelsRef }) {
       const homeEnd = home.getBoundingClientRect().bottom + scroll;
       const ratio = Math.min(2, window.devicePixelRatio || 1);
       // On small screens each group enters at a different scroll position.
-      const travel = Math.min(window.innerHeight * 0.45, width < 580 ? 150 : width < 960 ? 245 : 400);
+      const travel = Math.min(window.innerHeight * 0.3, width < 780 ? 96 : 184);
       const offsets = groups.map((group) =>
         still.matches ? 0 : 1 - ease((window.innerHeight - group.getBoundingClientRect().top) / travel)
       );
