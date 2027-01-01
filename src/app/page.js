@@ -454,11 +454,11 @@ export default function HomePage() {
             </h1>
 
             <div className="hero-actions">
-              <a href="#projects" aria-label="View projects" className="hero-primary">View projects</a>
-              <LiquidAction as="a" href="#ai">Ask AI</LiquidAction>
-              <button type="button" aria-haspopup="dialog" onClick={openResumeModal} className="hero-secondary">
+              <a href="#projects" className="hero-link">View projects</a>
+              <button type="button" aria-haspopup="dialog" onClick={openResumeModal} className="hero-link">
                 Request resume
               </button>
+              <LiquidAction as="a" href="#ai">Ask AI</LiquidAction>
             </div>
 
             {resumeConfirmation ? (
