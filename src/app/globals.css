@@ -20,6 +20,8 @@ html {
   scroll-behavior: smooth;
 }
 
+html:has(.portfolio), body:has(.portfolio) { background: #101010; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -42,12 +44,11 @@ a {
   transition:
     opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 button,
@@ -84,7 +85,7 @@ a {
   font-optical-sizing: auto;
 }
 
-.portfolio section[id] { scroll-margin-top: 4.25rem; }
+.portfolio section[id] { scroll-margin-top: calc(4.25rem + env(safe-area-inset-top, 0px)); }
 .portfolio button:enabled { cursor: pointer; }
 .portfolio ::selection { color: var(--ground); background: var(--accent); }
 
@@ -116,11 +117,50 @@ a {
   height:100lvh;
   pointer-events:none;
 }
-@media (prefers-reduced-motion:reduce) {
-  .threadwork { position:absolute; height:60rem; }
+.ribbon-trail { display:none; }
+@media (max-width:1023px), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .threadwork {
+    position:absolute;
+    bottom:auto;
+    height:clamp(25rem, 46vw, 42rem);
+    transform-origin:100% 65%;
+  }
+}
+
+@media (max-width:639px) {
+  .threadwork { height:272px; }
+}
+@media (max-width:1023px), (pointer:coarse) {
+  .portfolio .site-header { background:var(--ground); backdrop-filter:none; }
+  @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .ribbon-trail {
+      display:block;
+      pointer-events:none;
+      position:absolute;
+      z-index:-1;
+      inset:100% 0 0;
+      background:
+        linear-gradient(var(--ground), transparent) top / 100% 8rem no-repeat,
+        var(--ribbon, none) top / 100% var(--repeat, auto) repeat-y;
+    }
+    @supports (animation-timeline: scroll(root)) {
+      .threadwork {
+        animation:ribbon-fold linear both;
+        animation-timeline:scroll(root);
+        animation-range:0px var(--fold-end, 100svh);
+      }
+    }
+  }
+}
+
+@keyframes ribbon-fold {
+  0%   { transform:translateY(0) scale(1) skewY(0deg); }
+  50%  { transform:translateY(34px) scale(1.5, .8) skewY(-6deg); }
+  100% { transform:translateY(58px) scale(1.08, 1) skewY(2deg); }
 }
 
 .site-header {
+  padding-top: env(safe-area-inset-top, 0px);
   background: rgb(16 16 16 / 85%);
   border-bottom: 1px solid rgb(230 193 129 / 14%);
 }
@@ -814,7 +854,7 @@ a {
 }
 
 @media (max-width: 767px) {
-  .portfolio section[id] { scroll-margin-top: 5.75rem; }
+  .portfolio section[id] { scroll-margin-top: calc(5.75rem + env(safe-area-inset-top, 0px)); }
   .site-name { font-size: 1.125rem; }
   .section-label { font-size: 0.9375rem; }
   .section-heading, .about-copy .section-heading { font-size: 2rem; line-height: 1.125; }

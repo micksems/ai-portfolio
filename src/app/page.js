@@ -256,6 +256,74 @@ function CourseworkTicker({ coursework, workshops }) {
 
 const categories = ["All", "AI & automation", "Analytics", "Apps & design"];
 
+function PortfolioHeader({ name }) {
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    if (!sections.length) return undefined;
+
+    // Section positions change with the layout, not with every scroll event.
+    let tops = [];
+    let pageHeight;
+    let active;
+    const updateActiveSection = () => {
+      const scroll = window.scrollY;
+      const target = scroll + window.innerHeight * 0.32;
+      let current = "home";
+      sections.forEach((section, i) => {
+        if (tops[i] <= target) current = section.id;
+      });
+      if (scroll + window.innerHeight >= pageHeight - 2) current = "contact";
+      if (current === active) return;
+      active = current;
+      setActiveSection(current);
+    };
+    const measure = () => {
+      tops = sections.map(section => section.getBoundingClientRect().top + window.scrollY);
+      pageHeight = document.documentElement.scrollHeight;
+      updateActiveSection();
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.querySelector(".portfolio"));
+    sections.forEach(section => observer.observe(section));
+    measure();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", measure);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  return (
+    <header className="site-header sticky top-0 z-50 backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 py-2 md:flex-row md:px-10 md:py-2.5">
+        <a href="#home" className="site-name">{name}</a>
+
+        <nav aria-label="Portfolio" className="flex items-center gap-1 sm:gap-3 md:gap-6">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              aria-current={activeSection === item.id ? "location" : undefined}
+              href={`#${item.id}`}
+              className="inline-flex min-h-11 items-center px-2 md:px-3"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 export default function HomePage() {
   const [category, setCategory] = useState("All");
   const questionRef = useRef(null);
@@ -264,7 +332,6 @@ export default function HomePage() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [loading, setLoading] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const [profileImageError, setProfileImageError] = useState(false);
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeError, setResumeError] = useState("");
@@ -296,39 +363,6 @@ export default function HomePage() {
     elements.forEach((element) => observer.observe(element));
 
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
-
-    if (!sections.length) return undefined;
-
-    const updateActiveSection = () => {
-      const viewportTarget = window.innerHeight * 0.32;
-      let currentSection = "home";
-
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-
-        if (rect.top <= viewportTarget) {
-          currentSection = section.id;
-        }
-      });
-
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      setActiveSection(atBottom ? "contact" : currentSection);
-    };
-
-    updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
-
-    return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
-    };
   }, []);
 
   function chooseQuestion(prompt) {
@@ -415,24 +449,7 @@ export default function HomePage() {
     <main className={`portfolio relative min-h-screen ${inter.variable}`}>
       <Threadwork panelsRef={panelsRef} />
 
-      <header className="site-header sticky top-0 z-50 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 py-2 md:flex-row md:px-10 md:py-2.5">
-          <a href="#home" className="site-name">{personal.name}</a>
-
-          <nav aria-label="Portfolio" className="flex items-center gap-1 sm:gap-3 md:gap-6">
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                aria-current={activeSection === item.id ? "location" : undefined}
-                href={`#${item.id}`}
-                className="inline-flex min-h-11 items-center px-2 md:px-3"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
+      <PortfolioHeader name={personal.name} />
 
       <section id="home" className={sectionClass}>
         <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-[1.27fr_.81fr] lg:gap-11">
@@ -482,6 +499,7 @@ export default function HomePage() {
                 {/* Covering the circle with a 3:2 photo requires 1.5 times its width. */}
                 <Image
                   src={about.image}
+                  loading="eager"
                   alt={about.name}
                   fill
                   sizes="(min-width: 48rem) 25.5rem, 21rem"
