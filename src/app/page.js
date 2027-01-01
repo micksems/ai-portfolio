@@ -14,15 +14,6 @@ const inter = localFont({
   adjustFontFallback: false,
 });
 
-// Only “Numbers” uses this small italic subset.
-const numbers = localFont({
-  src: "./fonts/numbers.woff2",
-  weight: "200 800",
-  style: "italic",
-  variable: "--numbers-serif",
-  adjustFontFallback: false,
-});
-
 const sectionClass = "relative mx-auto w-full max-w-6xl px-6 py-14 md:px-10 md:py-20 lg:py-22";
 const cardClass = "project-card flex h-full flex-col justify-between";
 const navItems = [
@@ -31,6 +22,36 @@ const navItems = [
   { label: "AI", id: "ai" },
   { label: "Contact", id: "contact" },
 ];
+
+// The two ends of the drawing have different spacing. The paths cross like a fold.
+function Threadwork() {
+  return (
+    <div className="hero-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 690" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="thread-ink" x1="0" x2="1" y1="0" y2="0">
+            <stop stopColor="#528cbb" stopOpacity="0" />
+            <stop offset=".28" stopColor="#77b2cf" stopOpacity=".5" />
+            <stop offset=".55" stopColor="#79dace" />
+            <stop offset=".76" stopColor="#8dbad3" />
+            <stop offset=".89" stopColor="#efc792" />
+            <stop offset="1" stopColor="#b88364" stopOpacity=".26" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#thread-ink)">
+          {Array.from({ length: 38 }, (_, index) => {
+            const u = index / 37;
+            const d = `M 124 ${566 + 195*u}
+              C 530 ${770 - 150*u}, 670 ${338 + 294*u}, 999 ${510 + 56*u}
+              S ${1330 + 60*u} ${282 - 274*u}, 1510 ${125 + 208*u}`;
+            return <path key={index} d={d} strokeOpacity={0.11 + u * 0.38} />;
+          })}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function SectionHeader({ eyebrow, title, description, align = "left" }) {
   const alignment =
     align === "center"
@@ -111,13 +132,14 @@ function ProjectCard({ project, hidden, onAsk }) {
       hidden={hidden}
       data-reveal
       className={cardClass}
+      data-field={project.group}
     >
       <div>
         <p className="project-category">{project.subtitle}</p>
         <h3 className="project-title">{project.title}</h3>
         <p className="project-description">{project.description}</p>
         {project.outcome ? (
-          <p className="mt-4 text-sm italic leading-6 text-[var(--muted)]">{project.outcome}</p>
+          <p className="mt-4 text-sm leading-6 text-[var(--muted)]">{project.outcome}</p>
         ) : null}
       </div>
 
@@ -374,8 +396,8 @@ export default function HomePage() {
   }
 
   return (
-    <main className={`portfolio relative min-h-screen ${inter.variable} ${numbers.variable}`}>
-      <div className="hero-light" aria-hidden="true" />
+    <main className={`portfolio relative min-h-screen ${inter.variable}`}>
+      <Threadwork />
 
       <header className="site-header sticky top-0 z-50 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 py-2 md:flex-row md:px-10 md:py-2.5">
@@ -496,6 +518,7 @@ export default function HomePage() {
             data-reveal
             hidden={category !== "All" && category !== "Apps & design"}
             className={cardClass}
+            data-field="Apps & design"
           >
             <div>
               <p className="project-category">Design</p>
@@ -514,6 +537,7 @@ export default function HomePage() {
             data-reveal
             hidden={category !== "All" && category !== "Apps & design"}
             className={cardClass}
+            data-field="Apps & design"
           >
             <div>
               <p className="project-category">Product Design</p>
@@ -706,7 +730,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={closeResumeModal}
-                className="text-sm text-[var(--copy)] transition-colors duration-200 hover:text-white"
+                className="text-sm text-[var(--copy)] underline-offset-4 hover:underline"
               >
                 Cancel
               </button>

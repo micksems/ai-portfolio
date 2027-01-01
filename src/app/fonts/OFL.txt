@@ -1,9 +1,6 @@
 Inter Variable (inter-latin.woff2)
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
-Numbers (numbers.woff2), a subset of Newsreader Italic
-Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL
