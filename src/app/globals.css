@@ -70,14 +70,14 @@ a {
 .portfolio {
   isolation: isolate;
   overflow-x: clip;
-  --paper: #f5f7fa;
-  --copy: #c9d2da;
-  --muted: #acbac7;
-  --accent: #8fc6ff;
-  --ground: #0b1016;
-  --panel: #141e29;
-  --raised: #1e2c39;
-  --rule: #354656;
+  --paper: #f7f6f2;
+  --copy: #d5d2ca;
+  --muted: #b6b2aa;
+  --accent: #e6c181;
+  --ground: #101010;
+  --panel: #1c1c1b;
+  --raised: #2c2a27;
+  --rule: #4c453b;
   color: var(--paper);
   background: var(--ground);
   font-family: var(--portfolio-sans), system-ui, sans-serif;
@@ -86,6 +86,7 @@ a {
 
 .portfolio section[id] { scroll-margin-top: 4.25rem; }
 .portfolio button:enabled { cursor: pointer; }
+.portfolio ::selection { color: var(--ground); background: var(--accent); }
 
 .portfolio :is(a, button, input, textarea):focus-visible {
   outline: 2px solid var(--accent);
@@ -103,7 +104,7 @@ a {
   inset:0 0 auto;
   height:clamp(680px,58vw,850px);
   pointer-events:none;
-  background:radial-gradient(ellipse 64% 74% at 76% 21%, #193963ad, transparent 97%);
+  background: radial-gradient(ellipse 64% 74% at 76% 21%, #805b2966, transparent 97%);
 }
 
 .threadwork {
@@ -120,8 +121,8 @@ a {
 }
 
 .site-header {
-  background: rgb(11 16 22 / 85%);
-  border-bottom: 1px solid rgb(191 218 241 / 12%);
+  background: rgb(16 16 16 / 85%);
+  border-bottom: 1px solid rgb(230 193 129 / 14%);
 }
 
 .site-name {
@@ -235,18 +236,18 @@ a {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .solutions-text {
       background-image: linear-gradient(106deg,
-        var(--accent) 42%, #f4fcff 48%, #f4fcff 50%, var(--accent) 58%);
+        var(--accent) 42%, #ffefbc 47%, #fffef4 49%, #ffefbc 51%, var(--accent) 58%);
       background-size: 280% 100%;
       background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: blue-sweep var(--hero-cycle) linear infinite;
+      animation: solution-sweep var(--hero-cycle) linear infinite;
     }
   }
 }
 
-@keyframes blue-sweep {
+@keyframes solution-sweep {
   0%, 44% { background-position: 0% center; }
   82%, 100% { background-position: 100% center; }
 }
@@ -335,11 +336,11 @@ a {
   min-width: 7.125rem;
   padding: .625rem 1.45rem;
   border-radius: 999px;
-  color: #fff;
+  color: var(--ground);
   font-weight: 580;
   letter-spacing: -.014em;
-  background: linear-gradient(170deg, #b4ddff, #4b95ff 22%, #154686 64%, #9ecfff);
-  box-shadow: inset 0 0 0 1px #d2eaff66;
+  background: linear-gradient(170deg, #fff5d7, #e9c57e 22%, #805524 64%, #ffe3a8);
+  box-shadow: inset 0 0 0 1px #fff0c766;
 }
 
 .liquid-action:disabled { cursor: not-allowed; }
@@ -350,7 +351,7 @@ a {
   position: absolute;
   pointer-events: none;
   inset: 0;
-  background: radial-gradient(ellipse 47% 90% at center, #092562bb 12%, #0c316da6 48%, transparent 84%);
+  background: radial-gradient(ellipse 47% 90% at center, #f7da9bba 12%, #ebc78399 48%, transparent 84%);
 }
 .liquid-surface {
   position: absolute;
@@ -358,9 +359,9 @@ a {
   overflow: hidden;
   border-radius: inherit;
   background:
-    radial-gradient(ellipse at 90% 100%, #98d5ff 0%, #307cff 16%, transparent 47%),
-    radial-gradient(ellipse at 8% 0%, #b4e3ff 0%, #2874f2 22%, transparent 52%),
-    linear-gradient(153deg, #071c4f 2%, #15459e 47%, #123880 68%, #3189ff);
+    radial-gradient(ellipse at 90% 100%, #fff0ba 0%, #cd9543 16%, transparent 47%),
+    radial-gradient(ellipse at 8% 0%, #fff7de 0%, #d3a35e 22%, transparent 52%),
+    linear-gradient(153deg, #865322 2%, #f7d999 47%, #bd8744 68%, #e9bd70);
 }
 
 .liquid-surface::before, .liquid-surface::after {
@@ -375,13 +376,13 @@ a {
 
 .liquid-surface::before {
   background: radial-gradient(ellipse at 51% 52%,
-    #122c72 7%, #15429de8 33%, #1c64dfbb 48%, #5fb3ffab 54%, #d3ebffbb 56%, #4f99ff77 59%, transparent 66%);
+    #ffedbb 7%, #d4a557e8 33%, #946126cc 48%, #f7cb7fab 54%, #fffdeed9 56%, #ffdd9377 59%, transparent 66%);
   transform: rotate(-15deg);
 }
 .liquid-surface::after {
   background:
-    radial-gradient(ellipse at 70% 4%, transparent 35%, #9cdcffb5 36%, #237aff70 41%, transparent 50%),
-    radial-gradient(ellipse at 30% 96%, transparent 31%, #d2efffc2 32%, #5fafff88 36%, transparent 43%);
+    radial-gradient(ellipse at 70% 4%, transparent 35%, #fffae6da 36%, #9f632383 41%, transparent 50%),
+    radial-gradient(ellipse at 30% 96%, transparent 31%, #fffbead9 32%, #b8793199 36%, transparent 43%);
   transform: rotate(7deg);
 }
 
@@ -417,13 +418,13 @@ a {
 }
 
 .hero-stats > div {
-  border-top: 1px solid #7997b866;
+  border-top: 1px solid rgb(230 193 129 / 32%);
   padding-block: 1.5rem 1.625rem;
 }
 
 .stat-value {
   font-weight: 540;
-  color: #eef5ff;
+  color: var(--paper);
   font-size: 2.625rem;
   line-height: 1.1;
   letter-spacing: -0.028em;
@@ -595,7 +596,7 @@ a {
 .portfolio-field {
   min-width: 0;
   width: 100%;
-  border: 1px solid #718697;
+  border: 1px solid #93836b;
   border-radius: 1.0625rem;
   background: var(--ground);
   color: var(--paper);
@@ -635,7 +636,7 @@ a {
   border: 0;
   border-radius: 1.75rem;
   padding: 1.35rem 1.5rem;
-  background: linear-gradient(155deg, #1c2b3d, #141f2d);
+  background: linear-gradient(155deg, #302b23, #201f1d);
   min-height: var(--field-height);
   max-height: 45vh;
   field-sizing: content;
@@ -646,7 +647,7 @@ a {
 }
 #portfolio-question:placeholder-shown { padding-top: calc(var(--field-height) / 2 - .775em); }
 #portfolio-question:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
-#portfolio-question::placeholder { color: #b2c6da; }
+#portfolio-question::placeholder { color: #cec4b1; }
 .question-actions {
   display: flex;
   position: relative;

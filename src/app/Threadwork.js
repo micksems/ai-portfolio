@@ -52,12 +52,12 @@ function drawHelix(context, width, height, homeEnd, scroll) {
     start.x, start.y,
     start.x + width * 1.26 * (1 - progress), start.y - height * 1.32 * progress
   );
-  ink.addColorStop(0, "#427bd100");
-  ink.addColorStop(0.1, "#427bd166");
-  ink.addColorStop(0.3, "#539cf2af");
-  ink.addColorStop(0.62, "#88c7ff");
-  ink.addColorStop(0.85, "#599eff");
-  ink.addColorStop(1, "#91c3ff");
+  ink.addColorStop(0, "#b18a4c00");
+  ink.addColorStop(0.1, "#b18a4c66");
+  ink.addColorStop(0.3, "#d5a454af");
+  ink.addColorStop(0.62, "#f6d99b");
+  ink.addColorStop(0.85, "#ce9949");
+  ink.addColorStop(1, "#ffe5ac");
   context.strokeStyle = ink;
   context.lineWidth = 0.85;
 
