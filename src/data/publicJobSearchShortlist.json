@@ -2,11 +2,32 @@
   "version": 1,
   "jobs": [
     {
-      "id": "ashby:hyphenate:67d0c7d0-fddb-4b8d-aed8-0647337a988e",
-      "company": "Hyphenate",
-      "position": "Software Engineer, Early Career",
-      "url": "https://jobs.ashbyhq.com/hyphenate/67d0c7d0-fddb-4b8d-aed8-0647337a988e/application",
-      "verifiedAt": "2027-01-01T18:06:11.190Z"
+      "id": "handshake:pretty-good-ai:11952861",
+      "company": "Pretty Good AI",
+      "position": "Customer Solutions Associate (Entry Level)",
+      "url": "https://app.joinhandshake.com/jobs/11952861",
+      "verifiedAt": "2027-01-01T22:56:30.800Z"
+    },
+    {
+      "id": "handshake:swivel-payment-solutions:12228076",
+      "company": "Swivel Payment Solutions LLC",
+      "position": "Business Data Analyst",
+      "url": "https://app.joinhandshake.com/jobs/12228076",
+      "verifiedAt": "2027-01-01T22:56:32.019Z"
+    },
+    {
+      "id": "handshake:swivel-payment-solutions:12228056",
+      "company": "Swivel Payment Solutions LLC",
+      "position": "Business Systems Analyst",
+      "url": "https://app.joinhandshake.com/jobs/12228056",
+      "verifiedAt": "2027-01-01T22:56:33.017Z"
+    },
+    {
+      "id": "recruitee:advancy:nyc-junior-strategy-consultant-0-3-years-experience",
+      "company": "Advancy",
+      "position": "Junior Strategy Consultant",
+      "url": "https://advancy.recruitee.com/o/nyc-junior-strategy-consultant-0-3-years-experience/c/new",
+      "verifiedAt": "2027-01-01T22:56:28.095Z"
     }
   ]
 }
