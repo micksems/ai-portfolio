@@ -13,7 +13,6 @@ export const portfolioData = {
     name: "Misha Semenov",
     image: "/images/profile.jpg",
     bio: [
-      "I’m pursuing a master’s in business analytics at Fordham University.",
       "I build AI tools that help teams manage data and automate routine tasks.",
     ],
   },
@@ -341,7 +340,6 @@ export const portfolioData = {
 
   ai: {
     heading: "What would you like to know?",
-    subtext: "Ask about a project, a decision I made or a tool I used. The assistant answers from my resume and project notes.",
     sampleQuestions: [
       "What did Misha build at the UN?",
       "How did he predict NCAA games?",

@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import Threadwork from "./Threadwork";
 import { portfolioData } from "@/data/portfolioData";
 
 const inter = localFont({
@@ -23,31 +24,45 @@ const navItems = [
   { label: "Contact", id: "contact" },
 ];
 
-// The two ends of the drawing have different spacing. The paths cross like a fold.
-function Threadwork() {
+function LiquidAction({ as: Element = "button", children, ...props }) {
+  function reflect(event) {
+    if (event.pointerType === "touch") return;
+    const node = event.currentTarget;
+    const rect = node.getBoundingClientRect();
+    const offset = ((event.clientX - rect.left) / rect.width - 0.5) * 34;
+    node.style.setProperty("--reflection", `${offset}px`);
+  }
+
   return (
-    <div className="hero-light" aria-hidden="true">
-      <svg viewBox="0 0 1440 690" preserveAspectRatio="none" focusable="false">
-        <defs>
-          <linearGradient id="thread-ink" x1="0" x2="1" y1="0" y2="0">
-            <stop stopColor="#528cbb" stopOpacity="0" />
-            <stop offset=".28" stopColor="#77b2cf" stopOpacity=".5" />
-            <stop offset=".55" stopColor="#79dace" />
-            <stop offset=".76" stopColor="#8dbad3" />
-            <stop offset=".89" stopColor="#efc792" />
-            <stop offset="1" stopColor="#b88364" stopOpacity=".26" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#thread-ink)">
-          {Array.from({ length: 38 }, (_, index) => {
-            const u = index / 37;
-            const d = `M 124 ${566 + 195*u}
-              C 530 ${770 - 150*u}, 670 ${338 + 294*u}, 999 ${510 + 56*u}
-              S ${1330 + 60*u} ${282 - 274*u}, 1510 ${125 + 208*u}`;
-            return <path key={index} d={d} strokeOpacity={0.11 + u * 0.38} />;
-          })}
-        </g>
-      </svg>
+    <Element
+      {...props}
+      className="liquid-action"
+      onPointerMove={reflect}
+      onPointerLeave={(event) => event.currentTarget.style.removeProperty("--reflection")}
+    >
+      <span className="liquid-surface" aria-hidden="true" />
+      <span>{children}</span>
+    </Element>
+  );
+}
+
+function QuestionGroup({ questions, side, loading, onChoose }) {
+  return (
+    <div className={`question-group from-${side}`} role="group" aria-label="Choose a question to edit">
+      {questions.map((item) => (
+        <button
+          key={item}
+          type="button"
+          disabled={loading}
+          onClick={() => onChoose(item)}
+          className="sample-question"
+        >
+          {item}
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3.5 10h13M11 4.5l5.5 5.5L11 15.5" />
+          </svg>
+        </button>
+      ))}
     </div>
   );
 }
@@ -244,6 +259,7 @@ const categories = ["All", "AI & automation", "Analytics", "Apps & design"];
 export default function HomePage() {
   const [category, setCategory] = useState("All");
   const questionRef = useRef(null);
+  const panelsRef = useRef(null);
   const resumeDialog = useRef(null);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -397,7 +413,7 @@ export default function HomePage() {
 
   return (
     <main className={`portfolio relative min-h-screen ${inter.variable}`}>
-      <Threadwork />
+      <Threadwork panelsRef={panelsRef} />
 
       <header className="site-header sticky top-0 z-50 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-1 px-4 py-2 md:flex-row md:px-10 md:py-2.5">
@@ -439,7 +455,7 @@ export default function HomePage() {
 
             <div className="hero-actions">
               <a href="#projects" aria-label="View projects" className="hero-primary">View projects</a>
-              <a href="#ai" aria-label="Ask the assistant" className="hero-secondary">Ask AI</a>
+              <LiquidAction as="a" href="#ai">Ask AI</LiquidAction>
               <button type="button" aria-haspopup="dialog" onClick={openResumeModal} className="hero-secondary">
                 Request resume
               </button>
@@ -494,11 +510,7 @@ export default function HomePage() {
       <CourseworkTicker coursework={coursework} workshops={portfolioData.workshops} />
 
       <section id="projects" className={sectionClass}>
-        <SectionHeader
-          eyebrow="Projects"
-          title="Selected work"
-          align="center"
-        />
+        <SectionHeader title="Projects" align="center" />
 
         <div className="project-filters" role="group" aria-label="Filter projects">
           {categories.map((label) => (
@@ -569,79 +581,53 @@ export default function HomePage() {
       </section>
 
       <section id="ai" className={sectionClass}>
-        <SectionHeader eyebrow="AI Assistant" title={ai.heading} description={ai.subtext} align="center" />
+        <SectionHeader eyebrow="AI Assistant" title={ai.heading} align="center" />
 
-        <div className="assistant-panels mt-10 grid grid-cols-1 gap-6 md:mt-12 md:gap-8 lg:grid-cols-[1.12fr_0.88fr]">
-          <div className="assistant-surface p-6 md:p-8">
-            <form onSubmit={handleAsk} className="flex flex-col gap-5">
-              <label htmlFor="portfolio-question" className="field-caption">
-                Your question
-              </label>
-
-              <textarea
-                id="portfolio-question"
-                ref={questionRef}
-                readOnly={loading}
-                value={question}
-                onChange={(event) => setQuestion(event.target.value)}
-                placeholder={ai.sampleQuestions[0]}
-                className="portfolio-field min-h-40 px-5 py-4"
-              />
-
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="submit"
-                  disabled={loading || !question.trim()}
-                  className="submit-button disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? "Thinking..." : "Ask AI"}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    questionRef.current?.focus();
-                    setQuestion("");
-                    setAnswer("");
-                  }}
-                  disabled={loading}
-                  className="clear-button"
-                >
-                  Clear
-                </button>
-              </div>
-            </form>
-
-            <div role="status" className="assistant-answer">
-              {loading ? "Looking through my project notes…" : answer}
+        <div className="assistant-panels" ref={panelsRef}>
+          <form onSubmit={handleAsk} className="question-composer">
+            <label htmlFor="portfolio-question" className="field-caption">
+              Your question
+            </label>
+            <textarea
+              id="portfolio-question"
+              ref={questionRef}
+              readOnly={loading}
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              placeholder="Type here or pick a question"
+              className="portfolio-field"
+              rows={1}
+            />
+            <div className="question-actions">
+              <LiquidAction type="submit" disabled={loading || !question.trim()} aria-busy={loading}>
+                {loading ? "Thinking…" : "Ask AI"}
+              </LiquidAction>
+              <button
+                type="button"
+                onClick={() => {
+                  questionRef.current?.focus();
+                  setQuestion("");
+                  setAnswer("");
+                }}
+                hidden={!question && !answer}
+                disabled={loading}
+                className="clear-button"
+              >
+                Clear
+              </button>
             </div>
-          </div>
-
-          <div className="assistant-surface p-6 md:p-8">
-            <p className="field-caption">Choose a question to edit</p>
-            <div className="mt-6 flex flex-wrap gap-3.5">
-              {ai.sampleQuestions.map((item, index) => (
-                <button
-                  key={item}
-                  type="button"
-                  data-reveal
-                  style={{ transitionDelay: `${index * 60}ms` }}
-                  disabled={loading}
-                  onClick={() => chooseQuestion(item)}
-                  className="sample-question"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+          </form>
+          <QuestionGroup side="left" questions={ai.sampleQuestions.slice(0, 3)} loading={loading} onChoose={chooseQuestion} />
+          <QuestionGroup side="right" questions={ai.sampleQuestions.slice(3)} loading={loading} onChoose={chooseQuestion} />
+          <div role="status" className="assistant-answer">
+            {loading ? "Looking through my project notes…" : answer}
           </div>
         </div>
       </section>
 
       <section id="contact" className={sectionClass}>
         <div data-reveal className="text-center">
-          <p className="section-label">Contact</p>
-          <h2 className="section-heading">Let’s talk</h2>
+          <h2 className="section-heading">Contact me</h2>
         </div>
 
         <div className="mx-auto mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
