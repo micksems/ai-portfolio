@@ -2,27 +2,6 @@
   "version": 1,
   "jobs": [
     {
-      "id": "handshake:pretty-good-ai:11952861",
-      "company": "Pretty Good AI",
-      "position": "Customer Solutions Associate (Entry Level)",
-      "url": "https://app.joinhandshake.com/jobs/11952861",
-      "verifiedAt": "2027-01-01T22:56:30.800Z"
-    },
-    {
-      "id": "handshake:swivel-payment-solutions:12228076",
-      "company": "Swivel Payment Solutions LLC",
-      "position": "Business Data Analyst",
-      "url": "https://app.joinhandshake.com/jobs/12228076",
-      "verifiedAt": "2027-01-01T22:56:32.019Z"
-    },
-    {
-      "id": "handshake:swivel-payment-solutions:12228056",
-      "company": "Swivel Payment Solutions LLC",
-      "position": "Business Systems Analyst",
-      "url": "https://app.joinhandshake.com/jobs/12228056",
-      "verifiedAt": "2027-01-01T22:56:33.017Z"
-    },
-    {
       "id": "recruitee:advancy:nyc-junior-strategy-consultant-0-3-years-experience",
       "company": "Advancy",
       "position": "Junior Strategy Consultant",
